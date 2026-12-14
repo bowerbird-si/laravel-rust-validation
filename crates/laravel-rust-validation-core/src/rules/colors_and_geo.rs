@@ -1,4 +1,4 @@
-use super::{RuleCheck, before_final_lf, digits};
+use super::{RuleCheck, digits};
 
 length_rule!(
     HexadecimalColor,
@@ -16,18 +16,15 @@ unit_rule!(HsvColor, "Hsvcolor", "hsvcolor", "hsb(180, 10%, 80%)", |value| {
     color(value, &["hsv", "hsb"])
 });
 unit_rule!(Latitude, "Latitude", "latitude", "90.0", |value| coordinate(
-    before_final_lf(value),
-    90
+    value, 90
 ));
 unit_rule!(Longitude, "Longitude", "longitude", "-180.0", |value| coordinate(
-    before_final_lf(value),
-    180
+    value, 180
 ));
 unit_rule!(LatLng, "LatLng", "latlng", "50.8503, 4.3517", lat_lng);
 
 fn hexadecimal(value: &str, lengths: &[usize]) -> bool {
     let length = value.trim_matches('#').len();
-    let value = before_final_lf(value);
     let hex = value.strip_prefix('#').unwrap_or(value);
     lengths.contains(&length)
         && matches!(hex.len(), 3 | 4 | 6 | 8)
@@ -35,10 +32,7 @@ fn hexadecimal(value: &str, lengths: &[usize]) -> bool {
 }
 
 fn color(value: &str, prefixes: &[&str]) -> bool {
-    let Some((name, body)) = before_final_lf(value)
-        .strip_suffix(')')
-        .and_then(|v| v.split_once('('))
-    else {
+    let Some((name, body)) = value.strip_suffix(')').and_then(|v| v.split_once('(')) else {
         return false;
     };
     if !prefixes.iter().any(|p| name.eq_ignore_ascii_case(p)) {
@@ -86,7 +80,7 @@ fn coordinate(value: &str, max: u16) -> bool {
 }
 
 fn lat_lng(value: &str) -> bool {
-    before_final_lf(value).split_once(',').is_some_and(|(lat, lng)| {
+    value.split_once(',').is_some_and(|(lat, lng)| {
         coordinate(lat, 90) && coordinate(lng.strip_prefix(' ').unwrap_or(lng), 180)
     })
 }

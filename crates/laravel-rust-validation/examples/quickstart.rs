@@ -29,7 +29,7 @@ async fn main() -> Result<(), ValidationError> {
 
     SupplierInput {
         bic: "TESTBEBB".into(),
-        iban: "BE68539007547034".into(),
+        iban: "BE54000000000000".into(),
         country: "BE".into(),
         postal_code: "1000".into(),
         supplier_id: "01ARZ3NDEKTSV4RRFFQ69G5FAV".into(),

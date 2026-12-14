@@ -3,7 +3,7 @@
         "generator": "conformance/php/generate.php",
         "format_version": 1,
         "php": "8.5.12",
-        "icu": "72.1",
+        "icu": "76.1",
         "packages": {
             "brick/math": "1.0.0",
             "carbonphp/carbon-doctrine-types": "3.2.1",

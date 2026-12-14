@@ -15,6 +15,8 @@ Add the Laravel adapter to your application:
 [dependencies]
 laravel-rust = "0.3"
 laravel-rust-validation = { git = "https://github.com/bowerbird-si/laravel-rust-validation" }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 If you only need framework-free validation without Laravel for Rust, add the core crate instead:
@@ -58,7 +60,7 @@ async fn main() -> Result<(), ValidationError> {
 
     SupplierInput {
         bic: "TESTBEBB".into(),
-        iban: "BE68539007547034".into(),
+        iban: "BE54000000000000".into(),
         country: "BE".into(),
         postal_code: "1000".into(),
         supplier_id: "01ARZ3NDEKTSV4RRFFQ69G5FAV".into(),

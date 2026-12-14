@@ -1,6 +1,6 @@
 use crate::ValidationCoreError;
 
-use super::{RuleCheck, before_final_lf, values};
+use super::{RuleCheck, values};
 
 /// PHP `CountryCode` constructor formats.
 ///
@@ -354,6 +354,35 @@ impl LanguageTag {
     fn private_marker(&self, part: &str) -> bool {
         part == "x" || !self.strict && part == "X"
     }
+    fn strip_delim<'a>(&self, input: &'a str) -> Option<&'a str> {
+        let d = self.delimiter.as_ref();
+        let (head, tail) = input.split_at_checked(d.len())?;
+        let matches = if self.strict {
+            head == d
+        } else {
+            head.eq_ignore_ascii_case(d)
+        };
+        matches.then_some(tail)
+    }
+
+    fn take_subtag<'a>(
+        &self,
+        rest: &'a str,
+        min: usize,
+        max: usize,
+        predicate: impl Fn(&str) -> bool,
+    ) -> Option<(&'a str, &'a str)> {
+        let after_delim = self.strip_delim(rest)?;
+        for len in min..=max {
+            let Some((part, tail)) = after_delim.split_at_checked(len) else {
+                break;
+            };
+            if (tail.is_empty() || self.strip_delim(tail).is_some()) && predicate(part) {
+                return Some((part, tail));
+            }
+        }
+        None
+    }
 }
 
 impl RuleCheck for LanguageTag {
@@ -361,55 +390,60 @@ impl RuleCheck for LanguageTag {
         if self.delimiter.is_empty() {
             return false;
         }
-        let mut parts = before_final_lf(value).split(self.delimiter.as_ref()).peekable();
-        if !parts
-            .next()
-            .is_some_and(|lang| LanguageCode::new().strict(self.strict).is_valid(lang))
-        {
+        let Some((lang, mut rest)) = value.split_at_checked(2) else {
+            return false;
+        };
+        if !LanguageCode::new().strict(self.strict).is_valid(lang) {
             return false;
         }
-        if self.allow_script {
-            parts.next_if(|part| self.script(part));
+        if self.allow_script
+            && let Some((_, next)) = self.take_subtag(rest, 4, 4, |part| self.script(part))
+        {
+            rest = next;
         }
         if self.allow_region
-            && parts
-                .peek()
-                .is_some_and(|part| part.len() == 2 && part.bytes().all(|b| b.is_ascii_alphabetic()))
-            && !parts
-                .next()
-                .is_some_and(|region| CountryCode::default().strict(self.strict).is_valid(region))
+            && let Some((region, next)) =
+                self.take_subtag(rest, 2, 2, |part| part.bytes().all(|b| b.is_ascii_alphabetic()))
         {
-            return false;
-        }
-        if self.allow_variants {
-            while parts
-                .next_if(|part| {
-                    (part.len() == 4 && part.as_bytes()[0].is_ascii_digit() || (5..=8).contains(&part.len()))
-                        && part.bytes().all(|b| b.is_ascii_alphanumeric())
-                })
-                .is_some()
-            {}
-        }
-        if self.allow_extensions
-            && parts
-                .next_if(|part| {
-                    part.len() == 1
-                        && part.as_bytes()[0].is_ascii_alphanumeric()
-                        && !part.eq_ignore_ascii_case("x")
-                })
-                .is_some()
-        {
-            let extension_part = |part: &&str| alnum_part(part, 2);
-            if parts.next_if(extension_part).is_none() {
+            if !CountryCode::default().strict(self.strict).is_valid(region) {
                 return false;
             }
-            while parts.next_if(extension_part).is_some() {}
+            rest = next;
         }
-        if self.allow_private_use && parts.next_if(|part| self.private_marker(part)).is_some() {
-            return parts.next().is_some_and(|part| alnum_part(part, 1))
-                && parts.all(|part| alnum_part(part, 1));
+        if self.allow_variants {
+            while let Some((_, next)) = self.take_subtag(rest, 4, 8, |part| {
+                (part.len() == 4 && part.as_bytes()[0].is_ascii_digit() || (5..=8).contains(&part.len()))
+                    && part.bytes().all(|b| b.is_ascii_alphanumeric())
+            }) {
+                rest = next;
+            }
         }
-        parts.next().is_none()
+        if self.allow_extensions
+            && let Some((_, after_singleton)) = self.take_subtag(rest, 1, 1, |part| {
+                part.as_bytes()[0].is_ascii_alphanumeric() && !part.eq_ignore_ascii_case("x")
+            })
+        {
+            let Some((_, mut ext_rest)) = self.take_subtag(after_singleton, 2, 8, |part| alnum_part(part, 2))
+            else {
+                return false;
+            };
+            while let Some((_, next)) = self.take_subtag(ext_rest, 2, 8, |part| alnum_part(part, 2)) {
+                ext_rest = next;
+            }
+            rest = ext_rest;
+        }
+        if self.allow_private_use
+            && let Some((_, after_x)) = self.take_subtag(rest, 1, 1, |part| self.private_marker(part))
+        {
+            let Some((_, mut priv_rest)) = self.take_subtag(after_x, 1, 8, |part| alnum_part(part, 1)) else {
+                return false;
+            };
+            while let Some((_, next)) = self.take_subtag(priv_rest, 1, 8, |part| alnum_part(part, 1)) {
+                priv_rest = next;
+            }
+            return priv_rest.is_empty();
+        }
+        rest.is_empty()
     }
 
     fn shortname(&self) -> &'static str {
@@ -419,4 +453,20 @@ impl RuleCheck for LanguageTag {
 
 fn alnum_part(part: &str, min: usize) -> bool {
     (min..=8).contains(&part.len()) && part.bytes().all(|b| b.is_ascii_alphanumeric())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn language_tag_matches_literal_delimiter_at_subtag_boundaries() {
+        let rule = LanguageTag::new().delimiter("e");
+        assert!(rule.is_valid("eneGB"));
+        assert!(rule.is_valid("en"));
+        assert!(!rule.is_valid("en-GB"));
+        assert!(!LanguageTag::new().is_valid("en-GB\n"));
+        assert!(LanguageTag::new().delimiter(".").is_valid("en.GB"));
+        assert!(!LanguageTag::new().delimiter(".").is_valid("en-GB"));
+    }
 }

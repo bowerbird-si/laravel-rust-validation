@@ -218,12 +218,12 @@
       }
     },
     {
-      "id": "iban-valid-de-spec",
+      "id": "iban-valid-de-synthetic",
       "ability": "rule.iban",
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "DE89370400440532013000"
+        "value": "DE36000000000000000000"
       }
     },
     {
@@ -232,25 +232,25 @@
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "DE89 3704 0044 0532 0130 00"
+        "value": "DE36 0000 0000 0000 0000 00"
       }
     },
     {
-      "id": "iban-valid-gb-spec",
+      "id": "iban-valid-gb-synthetic",
       "ability": "rule.iban",
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "GB82 WEST 1234 5698 7654 32"
+        "value": "GB18 0000 0000 0000 0000 00"
       }
     },
     {
-      "id": "iban-valid-be-spec-lower",
+      "id": "iban-valid-be-synthetic-lower",
       "ability": "rule.iban",
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "be68 5390 0754 7034"
+        "value": "be54 0000 0000 0000"
       }
     },
     {
@@ -286,7 +286,7 @@
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "DE89370400440532013001"
+        "value": "DE36000000000000000001"
       }
     },
     {
@@ -295,7 +295,7 @@
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "DE8937040044053201300"
+        "value": "DE3600000000000000000"
       }
     },
     {
@@ -304,7 +304,7 @@
       "fn": "rule.is_valid",
       "in": {
         "rule": "iban",
-        "value": "ZZ89370400440532013000"
+        "value": "ZZ36000000000000000000"
       }
     },
     {

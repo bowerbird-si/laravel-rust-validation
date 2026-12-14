@@ -1,4 +1,4 @@
-use super::{RuleCheck, before_final_lf, digits};
+use super::{RuleCheck, digits};
 
 unit_rule!(
     AustrianInsuranceNumber,
@@ -16,7 +16,7 @@ unit_rule!(
     |value: &str| { (13..=19).contains(&value.len()) && luhn(value) }
 );
 unit_rule!(Grid, "Grid", "grid", "A1-00001-0000000001-I", grid);
-unit_rule!(Iban, "Iban", "iban", "DE89370400440532013000", iban);
+unit_rule!(Iban, "Iban", "iban", "DE36000000000000000000", iban);
 unit_rule!(Imei, "Imei", "imei", "000000000000000", |value: &str| {
     value.len() == 15 && luhn(value)
 });
@@ -36,9 +36,7 @@ length_rule!(
     8,
     &[8, 13],
     |value: &str, lengths: &[usize]| {
-        lengths.contains(&value.len())
-            && digits(before_final_lf(value).as_bytes())
-            && ean_checksum(value.as_bytes())
+        lengths.contains(&value.len()) && digits(value.as_bytes()) && ean_checksum(value.as_bytes())
     }
 );
 length_rule!(Gtin, "Gtin", "gtin", "012345678905", 12, &[8, 12, 13, 14], gtin);
@@ -81,7 +79,7 @@ fn take_separator(input: &mut &[u8], separator: u8) {
 }
 
 fn bic(value: &str) -> bool {
-    let mut rest = before_final_lf(value).as_bytes();
+    let mut rest = value.as_bytes();
     if take_ascii(&mut rest, 4, u8::is_ascii_alphabetic).is_none() {
         return false;
     }
@@ -139,7 +137,7 @@ fn ean_checksum(value: &[u8]) -> bool {
 }
 
 fn gtin(value: &str, lengths: &[usize]) -> bool {
-    if !lengths.contains(&value.len()) || !digits(before_final_lf(value).as_bytes()) {
+    if !lengths.contains(&value.len()) || !digits(value.as_bytes()) {
         return false;
     }
     match value.as_bytes() {
@@ -218,7 +216,7 @@ fn isrc(value: &str) -> bool {
 }
 
 fn issn(value: &str) -> bool {
-    let [a, b, c, d, b'-', e, f, g, check] = *before_final_lf(value).as_bytes() else {
+    let [a, b, c, d, b'-', e, f, g, check] = *value.as_bytes() else {
         return false;
     };
     let body = [a, b, c, d, e, f, g];
@@ -230,8 +228,6 @@ fn issn(value: &str) -> bool {
         .zip((2..=8).rev())
         .map(|(b, w)| decimal(b) * w)
         .sum();
-    // PHP's checksum parser reads the last byte of the original input.
-    let check = if value.ends_with('\n') { b'0' } else { check };
     (sum + isbn_digit(check)).is_multiple_of(11)
 }
 
@@ -244,7 +240,6 @@ fn alnum_value(byte: u8) -> usize {
 }
 
 fn grid(value: &str) -> bool {
-    let value = before_final_lf(value);
     let mut body = if value.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("GRID:")) {
         &value.as_bytes()[5..]
     } else {
@@ -281,7 +276,7 @@ fn grid(value: &str) -> bool {
 }
 
 fn ulid(value: &str) -> bool {
-    let bytes = before_final_lf(value).as_bytes();
+    let bytes = value.as_bytes();
     bytes.len() == 26
         && !matches!(bytes[0], b'8' | b'9')
         && bytes
@@ -306,6 +301,9 @@ fn iban(value: &str) -> bool {
         return false;
     };
     let code = &header[..2];
+    if !header.as_bytes()[2..4].iter().all(u8::is_ascii_digit) {
+        return false;
+    }
     let length = country(code).map_or_else(
         || partial_iban_length(code),
         |record| usize::from(record.iban_length()),
@@ -362,7 +360,7 @@ impl Vin {
 
 impl RuleCheck for Vin {
     fn is_valid(&self, value: &str) -> bool {
-        let bytes = before_final_lf(value).as_bytes();
+        let bytes = value.as_bytes();
         if bytes.len() != 17 {
             return false;
         }
@@ -402,10 +400,15 @@ mod tests {
 
     #[test]
     fn iban_checks_raw_size_and_ascii_before_normalizing() {
-        let padded = format!("{}DE89370400440532013000", " ".repeat(1002));
+        let padded = format!("{}DE36000000000000000000", " ".repeat(1002));
         assert!(Iban.is_valid(&padded));
         assert!(!Iban.is_valid(&format!("{padded} ")));
-        assert!(!Iban.is_valid("DE89\t370400440532013000"));
-        assert!(!Iban.is_valid("ＤＥ89370400440532013000"));
+        assert!(!Iban.is_valid("DE36\t000000000000000000"));
+        assert!(!Iban.is_valid("ＤＥ36000000000000000000"));
+        assert!(!Iban.is_valid("DEAA000000000000000072"));
+        assert!(!Issn.is_valid("0378-5955\n"));
+        assert!(!Bic.is_valid("TESTBEBB\n"));
+        assert!(!Ulid.is_valid("01ARZ3NDEKTSV4RRFFQ69G5FAV\n"));
+        assert!(!Vin::new().is_valid("11111111011111111\n"));
     }
 }

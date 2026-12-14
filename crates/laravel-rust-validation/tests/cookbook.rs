@@ -49,7 +49,7 @@ async fn validate_payout(iban: &str, avatar_uri: &str) -> Result<bool, Validatio
         .message("Upload a PNG or JPEG data URI for :attribute.");
 
     let rules = Rules::new()
-        .field("iban", [Rule::from(iban_rule)])
+        .field("iban", [Rule::required(), Rule::from(iban_rule)])
         .field("avatar", [Rule::from(avatar_rule)]);
 
     let input = Map::from_iter([("iban".into(), json!(iban)), ("avatar".into(), json!(avatar_uri))]);
@@ -70,17 +70,21 @@ async fn cookbook_recipes_compile_and_pass() {
     assert_eq!(validate_dynamic_form(&input, "en").await, Ok(true));
 
     assert_eq!(
-        validate_payout("BE68539007547034", "data:image/png;base64,iVBORw0KGgo=").await,
+        validate_payout("BE54000000000000", "data:image/png;base64,iVBORw0KGgo=").await,
         Ok(true)
     );
     assert_eq!(
-        validate_payout("BE68539007547034", "data:text/plain,hello").await,
+        validate_payout("", "data:image/png;base64,iVBORw0KGgo=").await,
+        Ok(false)
+    );
+    assert_eq!(
+        validate_payout("BE54000000000000", "data:text/plain,hello").await,
         Ok(false)
     );
 
     let checks: [(&dyn RuleCheck, &str); 5] = [
         (&Bic, "TESTBEBB"),
-        (&CoreIban, "DE89 3704 0044 0532 0130 00"),
+        (&CoreIban, "DE36 0000 0000 0000 0000 00"),
         (&Isbn::with_lengths([13]), "978-0-306-40615-7"),
         (&Vin::with_check_digit(true), "11111111111111111"),
         (&Semver, "2.1.0-beta.1+exp.sha.5114f85"),

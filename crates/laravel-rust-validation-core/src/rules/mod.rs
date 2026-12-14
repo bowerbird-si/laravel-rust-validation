@@ -144,11 +144,6 @@ pub const RULE_SHORTNAMES: &[&str] = &[
     "vin",
 ];
 
-// PCRE's dollar anchor also matches before one final LF.
-fn before_final_lf(value: &str) -> &str {
-    value.strip_suffix('\n').unwrap_or(value)
-}
-
 fn digits(value: &[u8]) -> bool {
     !value.is_empty() && value.iter().all(u8::is_ascii_digit)
 }

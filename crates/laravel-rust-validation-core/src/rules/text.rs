@@ -1,6 +1,6 @@
 use unicode_general_category::{GeneralCategory, get_general_category};
 
-use super::{RuleCheck, before_final_lf};
+use super::RuleCheck;
 
 unit_rule!(CamelCase, "Camelcase", "camelcase", "fooBar", camel_case);
 unit_rule!(KebabCase, "Kebabcase", "kebabcase", "foo-bar", |value| {
@@ -40,7 +40,7 @@ fn uppercase_letter(ch: char) -> bool {
 
 fn camel_case(value: &str) -> bool {
     let mut needs_lower = true;
-    for (index, ch) in before_final_lf(value).chars().enumerate() {
+    for (index, ch) in value.chars().enumerate() {
         if lowercase_letter(ch) {
             needs_lower = false;
         } else if uppercase_letter(ch) && (!needs_lower || index == 0) {
@@ -53,13 +53,13 @@ fn camel_case(value: &str) -> bool {
 }
 
 fn lower_words(value: &str, delimiter: char) -> bool {
-    before_final_lf(value)
+    value
         .split(delimiter)
         .all(|word| !word.is_empty() && word.chars().all(lowercase_letter))
 }
 
 fn ascii_words(value: &str, delimiters: &[char]) -> bool {
-    before_final_lf(value)
+    value
         .split(delimiters)
         .all(|word| !word.is_empty() && word.bytes().all(|b| b.is_ascii_alphanumeric()))
 }

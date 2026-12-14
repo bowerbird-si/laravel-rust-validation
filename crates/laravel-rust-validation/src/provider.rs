@@ -111,6 +111,10 @@ impl RuleRegistry {
     /// flag. Language tags accept the delimiter followed by the PHP constructor's flags in order.
     /// Boolean flags accept `true`, `false`, `1`, or `0`.
     ///
+    /// For `datauri`, an empty `parameters` slice selects the default unrestricted [`DataUri::new`]
+    /// (matching PHP's `datauri` rule with no media-type parameter list). To enforce an explicit
+    /// allowlist that rejects every URI when empty, construct [`DataUri::media_types`] directly.
+    ///
     /// # Errors
     ///
     /// Returns `UnknownRule` for unknown shortnames and `InvalidFormat` for invalid parameters.

@@ -1,6 +1,6 @@
 // Source: intervention/validation 4.7.0 (MIT), src/Rules/Postalcode.php.
 
-use super::{RuleCheck, before_final_lf, digits};
+use super::{RuleCheck, digits};
 
 /// PHP `Intervention\Validation\Rules\Postalcode` with explicit country codes.
 ///
@@ -48,7 +48,7 @@ impl PostalCode {
             return false;
         };
         postal(
-            before_final_lf(value).as_bytes(),
+            value.as_bytes(),
             [first.to_ascii_lowercase(), second.to_ascii_lowercase()],
         )
     }

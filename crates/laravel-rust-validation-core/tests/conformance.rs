@@ -161,7 +161,10 @@ fn run_rule_fixtures(group: &str, fixture: &str) {
                 assert_eq!(json!(actual), expected["valid"], "fixture case {id} failed");
                 if let Some(error) = expected.get("error") {
                     assert!(
-                        name == "domainname" && raw == "" && error == "ValueError",
+                        (name == "domainname" && raw == "" && error == "ValueError")
+                            || (name == "postalcode"
+                                && options.get("reference").is_some()
+                                && error == "TypeError"),
                         "fixture case {id}: unexpected PHP error"
                     );
                 }

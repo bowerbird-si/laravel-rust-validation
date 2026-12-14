@@ -40,6 +40,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "parse_all_rules"
+path = "fuzz_targets/parse_all_rules.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "parse_iban"
 path = "fuzz_targets/parse_iban.rs"
 test = false

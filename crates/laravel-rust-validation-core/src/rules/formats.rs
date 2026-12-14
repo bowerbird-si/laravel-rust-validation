@@ -1,14 +1,12 @@
 use std::net::IpAddr;
 
-use super::{RuleCheck, ascii_word, before_final_lf, digits};
+use super::{RuleCheck, ascii_word, digits};
 
 unit_rule!(Base64, "Base64", "base64", "Zg==", canonical_base64);
 unit_rule!(Cidr, "Cidr", "cidr", "192.0.2.0/24", cidr);
 unit_rule!(DomainName, "Domainname", "domainname", "hüte.example", domain);
 unit_rule!(Jwt, "Jwt", "jwt", "abc.def.ghi", jwt);
-unit_rule!(MimeType, "MimeType", "mimetype", "text/plain", |value: &str| {
-    mime_type(before_final_lf(value))
-});
+unit_rule!(MimeType, "MimeType", "mimetype", "text/plain", mime_type);
 unit_rule!(Semver, "Semver", "semver", "1.0.0-rc.1+build", semver);
 
 fn canonical_base64(value: &str) -> bool {
@@ -84,7 +82,7 @@ fn domain(value: &str) -> bool {
 }
 
 fn jwt(value: &str) -> bool {
-    let mut parts = before_final_lf(value).split('.');
+    let mut parts = value.split('.');
     (0..3).all(|_| {
         parts
             .next()
@@ -116,7 +114,6 @@ fn mime_type(value: &str) -> bool {
 }
 
 fn semver(value: &str) -> bool {
-    let value = before_final_lf(value);
     let (version, build) = value.split_once('+').map_or((value, None), |(v, b)| (v, Some(b)));
     let (core, prerelease) = version
         .split_once('-')
@@ -198,8 +195,7 @@ impl RuleCheck for DataUri {
         }) {
             return false;
         }
-        // PHP captures the payload up to the first LF, representing an empty capture as null.
-        let data = data.split_once('\n').map_or(data, |(first, _)| first);
+        // Validate the complete Base64 payload so embedded or trailing newlines cannot smuggle unvalidated bytes.
         !encoded || !data.is_empty() && canonical_base64(data)
     }
 
@@ -312,7 +308,11 @@ mod tests {
         assert!(!DataUri::new().is_valid("data:;base64,"));
         assert!(DataUri::new().is_valid("data:;base64,Zm9v"));
         assert!(!DataUri::with_media_types(Some(vec![])).is_valid("data:text/plain,x"));
-        assert!(DataUri::new().is_valid("data:;base64,Zm9v\nmore"));
+        assert!(!DataUri::new().is_valid("data:;base64,Zm9v\nmore"));
+        assert!(!DataUri::new().is_valid("data:;base64,Zm9v\n"));
+        assert!(!Jwt.is_valid("abc.def.ghi\n"));
+        assert!(!Semver.is_valid("1.0.0\n"));
+        assert!(!MimeType.is_valid("text/plain\n"));
     }
 
     #[test]

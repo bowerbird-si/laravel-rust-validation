@@ -110,14 +110,14 @@ struct TypedInput {
 async fn typed_rules_validate_through_the_derive() {
     let valid = TypedInput {
         bic: "ABCDDE12".into(),
-        iban: "DE89370400440532013000".into(),
+        iban: "DE36000000000000000000".into(),
         color: "#aabbcc".into(),
         version: "1.2.3-rc.1".into(),
         attachment: "data:text/plain;base64,SGVsbG8=".into(),
         country: "bel".into(),
         currency: "eur".into(),
         language: "zh_Hans_CN".into(),
-        vin: "1M8GDM9AXKP042788".into(),
+        vin: "11111111111111111".into(),
         notes: "Plain text".into(),
         base64: "Zg==".into(),
         ulid: "01ARZ3NDEKTSV4RRFFQ69G5FAV".into(),
@@ -128,14 +128,14 @@ async fn typed_rules_validate_through_the_derive() {
 
     let invalid = TypedInput {
         bic: "invalid".into(),
-        iban: "DE89370400440532013001".into(),
+        iban: "DE36000000000000000001".into(),
         color: "#abc".into(),
         version: "v1.2".into(),
         attachment: "data:image/png;base64,SGVsbG8=".into(),
         country: "BE".into(),
         currency: "ZZZ".into(),
         language: "zh-Hans-CN".into(),
-        vin: "1M8GDM9A0KP042788".into(),
+        vin: "11111111011111111".into(),
         notes: "<b>Text</b>".into(),
         base64: "Zg".into(),
         ulid: "81ARZ3NDEKTSV4RRFFQ69G5FAV".into(),
@@ -175,7 +175,7 @@ async fn postal_code_reference_matches_php_fixtures() {
         .iter()
         .filter(|case| case.id.starts_with("postalcode-ref-"))
         .collect();
-    assert_eq!(cases.len(), 4);
+    assert_eq!(cases.len(), 5);
     for case in cases {
         let reference = case.input["options"]["reference"].as_str().unwrap();
         assert_eq!(reference, "country");
@@ -207,9 +207,17 @@ async fn service_provider_registers_all_shortnames() {
     let case = PROVIDER_CASES.case("provider-registered-shortnames");
     assert_eq!(json!(registry.shortnames()), case.out["rules"]);
     assert_eq!(json!(registry.shortnames().len()), case.out["count"]);
+    assert_eq!(case.out["provides"], json!(["validator"]));
     for shortname in registry.shortnames() {
         assert!(registry.rule(shortname, &[]).is_ok(), "{shortname}");
     }
+    // Empty registry parameters select unrestricted DataUri::new(), whereas an explicit empty
+    // typed allowlist rejects every URI.
+    let unrestricted = Rules::new().field("uri", [registry.rule("datauri", &[]).unwrap()]);
+    let empty_allowlist = Rules::new().field("uri", [Rule::from(DataUri::media_types(Vec::<String>::new()))]);
+    let sample = object(json!({"uri": "data:text/plain,hello"}));
+    assert!(unrestricted.validate(&sample).await.is_ok());
+    assert!(empty_allowlist.validate(&sample).await.is_err());
 }
 
 #[tokio::test]

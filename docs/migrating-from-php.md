@@ -113,13 +113,19 @@ let ulid = registry.rule("intervention:ulid", &[])?;
 ## Deliberate differences from PHP
 
 1. **No global string-rule extension (`provider.string_rule_registration`):** Laravel for Rust uses typed `ValidationRule` structs in `#[validate(...)]` and `RuleRegistry::rule` for runtime lookup instead of mutating a global string validator.
-2. **Input size and character guards:** `Iban` rejects raw inputs longer than 1024 bytes and non-ASCII-alphanumeric characters other than spaces; `DomainName` rejects inputs longer than 4096 bytes, control characters, empty strings (where PHP 8.5 throws `ValueError`), and A-labels whose decoded Unicode contains control characters.
-3. **Literal `LanguageTag` delimiters:** Delimiters are matched literally rather than interpolated into a regular expression.
-4. **Strict `Longitude` and `LatLng` ending:** A stray trailing `)` is rejected instead of accepted.
-5. **No `macaddress` rule class:** Upstream v4.7.0 keeps a legacy `macaddress` translation key in `src/lang/` without a rule class; use Laravel for Rust's built-in `mac_address` rule.
+2. **Service provider binding (`provider.provides_validator`):** `ValidationServiceProvider` registers `RuleRegistry` in the Laravel for Rust container rather than overriding the framework's `validator` binding.
+3. **Null handling on adapter rules (`adapter.null_handling`):** In PHP Illuminate's validator, an explicitly submitted `null` fails a rule object such as `new Bic()` unless `nullable` is also present, and a `null` sibling field in `Postalcode::reference` throws `TypeError`. In Laravel for Rust, non-implicit adapter rules skip missing, `null`, and empty values (add `required` to reject them), and `PostalCode::reference` fails validation cleanly when the sibling field is `null` or not a string.
+4. **Whole-string line endings (`rule.strict_line_endings`):** PHP PCRE's `$` anchor matches before one trailing `\n` (and `Issn` substitutes zero when the last byte is `\n`). Rust matches the entire string without allowing a trailing `\n`.
+5. **Whole-payload `DataUri` Base64 validation (`rule.datauri.base64_newlines`):** PHP captures `;base64,` payloads only up to the first `\n`. Rust validates the entire Base64 payload after the comma and rejects embedded or trailing newlines.
+6. **Strict `Iban` input and check digits (`rule.iban.strict_input`):** Rust caps raw input at 1024 bytes, rejects non-ASCII-alphanumeric characters other than spaces, and requires ASCII digits in positions 3 and 4 (the two international check digits).
+7. **Strict `DomainName` input (`rule.domainname.strict_input`):** Rust returns `false` on empty strings (where PHP 8.5 throws `ValueError` in `idn_to_ascii`), caps raw input at 4096 bytes, rejects ASCII control characters, and rejects A-labels whose decoded Unicode contains control characters.
+8. **Canonical `Cidr` masks (`rule.cidr.canonical_mask`):** Rust rejects signed integer masks such as `+8` or `-0` that PHP's `FILTER_VALIDATE_INT` accepts.
+9. **Literal `LanguageTag` delimiters (`rule.languagetag.literal_delimiter`):** Delimiters are matched literally at subtag boundaries rather than interpolated into a regular expression.
+10. **Strict `Longitude` and `LatLng` ending (`rule.longitude.strict_ending`):** A stray trailing `)` is rejected instead of accepted.
+11. **No `macaddress` rule class:** Upstream v4.7.0 keeps a legacy `macaddress` translation key in `src/lang/` without a rule class; use Laravel for Rust's built-in `mac_address` rule.
 
 ## Migration traps
 
 - **Built-in rule shadowing:** Writing `#[validate(base64)]`, `#[validate(ulid)]`, `#[validate(lowercase)]`, or `#[validate(uppercase)]` runs Laravel for Rust's built-in rules, not `intervention/validation`'s. Use `rules::Ulid::new()` or `InterventionUlid::new()` when you need PHP `intervention/validation` parity.
-- **Optional fields:** Like Laravel in PHP, adapter rules skip missing, null, and empty values. Add `required` to enforce presence.
+- **Explicit `null` and blank fields:** Add `required` on mandatory fields in Laravel for Rust because adapter rules skip missing, `null`, and blank values by default (unlike PHP rules without `nullable`).
 - **Need deeper IBAN or card checks?** This port matches `intervention/validation` v4.7.0's validation rules. For full IBAN parsing, formatting, and national check digits see [laravel-rust-iban](https://oss.bowerbird.si/iban/); for card brand detection, expiry dates, and CVC checks see [laravel-rust-credit-card](https://oss.bowerbird.si/credit-card/).

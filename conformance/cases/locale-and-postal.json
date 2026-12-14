@@ -313,6 +313,18 @@
       }
     },
     {
+      "id": "languagetag-valid-letter-delimiter-boundary",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "eneGB",
+        "options": {
+          "delimiter": "e"
+        }
+      }
+    },
+    {
       "id": "languagetag-invalid-strict-case",
       "ability": "rule.languagetag",
       "fn": "rule.is_valid",
@@ -801,6 +813,22 @@
         "data": {
           "country": "ZZ"
         }
+      }
+    },
+    {
+      "id": "postalcode-ref-null-sibling",
+      "ability": "rule.postalcode.reference",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "reference": "country"
+        },
+        "data": {
+          "country": null
+        },
+        "expect_error": true
       }
     }
   ]

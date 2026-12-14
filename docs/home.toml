@@ -1,5 +1,5 @@
 tagline = "Rust port of intervention/validation: 42 standalone validation rules for Laravel for Rust."
-lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.3 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 445 PHP-generated fixtures."
+lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.3 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 447 PHP-generated fixtures."
 install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-validation laravel-rust-validation"
 
 [[feature]]
@@ -23,8 +23,8 @@ title = "Framework-free core crate"
 text = "Use laravel-rust-validation-core directly in any Rust library, worker or CLI with linear-time matchers, no unsafe code, and shared IBAN logic from laravel-rust-iban-core."
 
 [[feature]]
-title = "Verified against 445 PHP fixtures"
-text = "Full parity with intervention/validation v4.7.0 (46 covered abilities, 1 documented divergence), backed by five libFuzzer targets and synthetic corpus seeds."
+title = "Verified against 447 PHP fixtures"
+text = "Full parity with intervention/validation v4.7.0 (50 covered abilities, 10 documented differences), backed by six libFuzzer targets and synthetic corpus seeds."
 
 [[example]]
 title = "Validate a Laravel input struct"
@@ -72,7 +72,7 @@ code = """
 use laravel_rust_validation_core::{Bic, Iban, Isbn, RuleCheck, Semver};
 
 assert!(Bic.is_valid("TESTBEBB"));
-assert!(Iban.is_valid("DE89 3704 0044 0532 0130 00"));
+assert!(Iban.is_valid("DE36 0000 0000 0000 0000 00"));
 assert!(Isbn::with_lengths([13]).is_valid("978-0-306-40615-7"));
 assert!(Semver.is_valid("1.2.3-rc.1"));
 """

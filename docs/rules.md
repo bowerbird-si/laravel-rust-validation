@@ -24,7 +24,7 @@ The adapter does not re-export any type named `Rule` or `ValidationRule`, so wil
 | `Ean` | `ean` | `lengths([8, 13])` | GS1 EAN-8 and EAN-13 check digit |
 | `Grid` | `grid` | none | Global Release Identifier v2.1 (ISO 7064 Mod 37, 36) |
 | `Gtin` | `gtin` | `lengths([8, 12, 13, 14])` | GTIN-8, 12, 13 and 14 matching PHP v4.7.0 |
-| `Iban` | `iban` | none | Reuses [laravel-rust-iban](https://oss.bowerbird.si/iban/) core registry (89 countries) and MOD 97-10 plus 22 partial IBAN countries; caps raw input at 1024 bytes |
+| `Iban` | `iban` | none | Reuses [laravel-rust-iban](https://oss.bowerbird.si/iban/) core registry (89 countries) and MOD 97-10 plus 22 partial IBAN countries; enforces ASCII check digits and caps raw input at 1024 bytes |
 | `Imei` | `imei` | none | 15-digit IMEI passing Luhn |
 | `Isbn` | `isbn` | `lengths([10, 13])` | ISBN-10 (`0-9`/`X`) and ISBN-13 (`978`/`979`) |
 | `Isin` | `isin` | none | ISO 6166 ISIN check digit; exposes `Isin::normalize` |
@@ -40,7 +40,7 @@ The adapter does not re-export any type named `Rule` or `ValidationRule`, so wil
 | --- | --- | --- | --- |
 | `Base64` | `base64` | none | Strict canonical standard Base64 with `=` padding |
 | `Cidr` | `cidr` | none | IPv4 or IPv6 address with integer prefix `0..=32` |
-| `DataUri` | `datauri` | `media_types([...])` | `data:` URI syntax, optional exact media-type allowlist, Base64 check |
+| `DataUri` | `datauri` | `media_types([...])` | `data:` URI syntax, optional exact media-type allowlist, whole-payload Base64 check (no newline truncation). In `RuleRegistry::rule("datauri", &[])`, empty parameters select unrestricted `DataUri::new()`. |
 | `DomainName` | `domainname` | none | UTS #46 IDNA conversion, label syntax, A-label decoding and TLD check |
 | `HtmlClean` | `htmlclean` | none | Checks whether PHP `strip_tags` leaves text unchanged (not a sanitizer) |
 | `Jwt` | `jwt` | none | Three Base64URL-shaped dot-separated segments (syntax only, no signature verification) |
@@ -79,7 +79,9 @@ The adapter does not re-export any type named `Rule` or `ValidationRule`, so wil
 | `CurrencyCode` | `currencycode` | `format(Alpha\|Numeric)`, `strict(bool)` | ISO 4217 currency codes (`try_from_str` validates string format names) |
 | `LanguageCode` | `languagecode` | `strict(bool)` | ISO 639-1 two-letter language codes |
 | `LanguageTag` | `languagetag` | `delimiter`, `allow_script`, `allow_region`, `allow_variants`, `allow_extensions`, `allow_private_use`, `strict` | BCP 47 style tags; delimiter is matched literally |
-| `PostalCode` | `postalcode` | `country_codes([...])`, `reference("field")` | 103 country patterns; `reference` reads a sibling field from `Field::get` |
+| `PostalCode` | `postalcode` | `country_codes([...])`, `reference("field")` | 103 country patterns (note: Dutch `NL` allows optional ASCII whitespace between digits and letters, matching PHP's `\s?`); `reference` reads a sibling field from `Field::get` |
+
+Every rule validates the exact submitted string without allowing a trailing line feed.
 
 ## Messages and locales
 

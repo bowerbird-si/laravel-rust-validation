@@ -28,7 +28,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 445
+count = 447
 source = "self"
 
 [parity]
@@ -68,7 +68,7 @@ status = "covered"
 core = true
 tests = [
   "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
-  "conformance/fixtures/identifiers.json#iban-valid-de-spec",
+  "conformance/fixtures/identifiers.json#iban-valid-de-synthetic",
   "conformance/fixtures/identifiers.json#iban-invalid-bad-checksum",
 ]
 
@@ -107,13 +107,22 @@ tests = [
 
 [[ability]]
 id = "rule.isin"
-upstream = "Intervention\\Validation\\Rules\\Isin (including Isin::normalize)"
+upstream = "Intervention\\Validation\\Rules\\Isin"
 status = "covered"
 core = true
 tests = [
   "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
   "conformance/fixtures/identifiers.json#isin-valid-synthetic-1",
   "conformance/fixtures/identifiers.json#isin-invalid-checksum",
+]
+
+[[ability]]
+id = "rule.isin.normalize"
+upstream = "Intervention\\Validation\\Rules\\Isin::normalize()"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
   "conformance/fixtures/identifiers.json#isin-normalize-synthetic",
 ]
 
@@ -472,6 +481,15 @@ tests = [
   "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
   "conformance/fixtures/locale-and-postal.json#countrycode-valid-alpha2-default",
   "conformance/fixtures/locale-and-postal.json#countrycode-invalid-alpha2-lower-strict",
+]
+
+[[ability]]
+id = "rule.countrycode.invalid_format"
+upstream = "Intervention\\Validation\\Rules\\CountryCode throws InvalidArgumentException for invalid format"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
   "conformance/fixtures/locale-and-postal.json#countrycode-error-invalid-format",
 ]
 
@@ -484,6 +502,15 @@ tests = [
   "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
   "conformance/fixtures/locale-and-postal.json#currencycode-valid-alpha-default",
   "conformance/fixtures/locale-and-postal.json#currencycode-invalid-alpha-lower-strict",
+]
+
+[[ability]]
+id = "rule.currencycode.invalid_format"
+upstream = "Intervention\\Validation\\Rules\\CurrencyCode throws InvalidArgumentException for invalid format"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
   "conformance/fixtures/locale-and-postal.json#currencycode-error-invalid-format",
 ]
 
@@ -506,6 +533,7 @@ core = true
 tests = [
   "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
   "conformance/fixtures/locale-and-postal.json#languagetag-valid-default-lang-only",
+  "conformance/fixtures/locale-and-postal.json#languagetag-valid-letter-delimiter-boundary",
   "conformance/fixtures/locale-and-postal.json#languagetag-invalid-default-script-disallowed",
 ]
 
@@ -521,6 +549,16 @@ tests = [
 ]
 
 [[ability]]
+id = "rule.postalcode.countrycode"
+upstream = "Intervention\\Validation\\Rules\\Postalcode::countrycode() static constructor"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#postalcode-valid-multi-country",
+]
+
+[[ability]]
 id = "rule.postalcode.reference"
 upstream = "Intervention\\Validation\\Rules\\Postalcode::reference() (DataAwareRule sibling field lookup)"
 status = "covered"
@@ -531,6 +569,7 @@ tests = [
   "conformance/fixtures/locale-and-postal.json#postalcode-ref-invalid-value",
   "conformance/fixtures/locale-and-postal.json#postalcode-ref-missing-field",
   "conformance/fixtures/locale-and-postal.json#postalcode-ref-unknown-country",
+  "conformance/fixtures/locale-and-postal.json#postalcode-ref-null-sibling",
 ]
 
 # ---------------------------------------------------------------------------
@@ -588,4 +627,104 @@ core = false
 tests = [
   "crates/laravel-rust-validation/tests/adapter.rs::unknown_rule_matches_php_exception",
   "conformance/fixtures/provider-and-translations.json#provider-unknown-rule-throws",
+]
+
+# ---------------------------------------------------------------------------
+# Documented behavioral and security-hardening differences
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "provider.provides_validator"
+upstream = "ValidationServiceProvider::provides() returns ['validator']"
+status = "diverged"
+core = false
+reason = "ValidationServiceProvider registers RuleRegistry in the Laravel for Rust container instead of replacing the framework's validator binding."
+tests = [
+  "crates/laravel-rust-validation/tests/adapter.rs::service_provider_registers_all_shortnames",
+  "conformance/fixtures/provider-and-translations.json#provider-registered-shortnames",
+]
+
+[[ability]]
+id = "adapter.null_handling"
+upstream = "Typed Illuminate rules fail on explicit null without nullable; Postalcode::reference throws TypeError on null sibling"
+status = "diverged"
+core = false
+reason = "Laravel for Rust non-implicit rules skip missing, null and blank inputs (add required for mandatory fields), and PostalCode::reference fails validation cleanly when the sibling field is null."
+tests = [
+  "crates/laravel-rust-validation/tests/adapter.rs::optional_and_numeric_inputs_follow_laravel_semantics",
+  "crates/laravel-rust-validation/tests/adapter.rs::postal_code_reference_matches_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#postalcode-ref-null-sibling",
+]
+
+[[ability]]
+id = "rule.strict_line_endings"
+upstream = "PHP PCRE dollar anchor allows one trailing LF on regex rules (and Issn substitutes zero for trailing LF)"
+status = "diverged"
+core = false
+reason = "All syntax rules validate the complete submitted string without allowing a trailing line feed."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/formats.rs::data_uri_base64_and_allowlist_edges",
+  "crates/laravel-rust-validation-core/src/rules/identifiers.rs::iban_checks_raw_size_and_ascii_before_normalizing",
+  "crates/laravel-rust-validation-core/src/rules/locale.rs::language_tag_matches_literal_delimiter_at_subtag_boundaries",
+]
+
+[[ability]]
+id = "rule.datauri.base64_newlines"
+upstream = "DataUri captures Base64 payload only up to the first LF"
+status = "diverged"
+core = false
+reason = "DataUri validates the entire Base64 payload after the comma and rejects embedded or trailing newlines to prevent URL parser newline smuggling."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/formats.rs::data_uri_base64_and_allowlist_edges",
+]
+
+[[ability]]
+id = "rule.iban.strict_input"
+upstream = "Iban allows unbounded input, non-alphanumeric characters (coerced to zero), and letters in check-digit positions"
+status = "diverged"
+core = false
+reason = "Iban caps raw input at 1024 bytes, requires ASCII alphanumeric characters after stripping spaces, and enforces ASCII digits in positions 3 and 4."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/identifiers.rs::iban_checks_raw_size_and_ascii_before_normalizing",
+]
+
+[[ability]]
+id = "rule.domainname.strict_input"
+upstream = "Domainname throws ValueError on empty input in PHP 8.5 and omits UTS #46 joiner, bidi and control-byte checks"
+status = "diverged"
+core = false
+reason = "DomainName returns false on empty input, caps raw input at 4096 bytes, rejects ASCII control bytes and decoded A-label control characters, and enforces UTS #46 joiner and bidirectional checks."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/formats.rs::domain_uts46_examples",
+  "conformance/fixtures/network-and-formats.json#domainname-invalid-empty",
+]
+
+[[ability]]
+id = "rule.cidr.canonical_mask"
+upstream = "Cidr accepts signed masks such as +8 and -0 via PHP FILTER_VALIDATE_INT"
+status = "diverged"
+core = false
+reason = "Cidr requires an unsigned canonical decimal mask between 0 and 32 without signs or leading zeros."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/formats.rs::cidr_rejects_noncanonical_mask_syntax",
+]
+
+[[ability]]
+id = "rule.languagetag.literal_delimiter"
+upstream = "LanguageTag interpolates delimiter into a PCRE pattern without escaping"
+status = "diverged"
+core = false
+reason = "LanguageTag matches the configured delimiter literally at subtag boundaries and rejects empty delimiters."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/locale.rs::language_tag_matches_literal_delimiter_at_subtag_boundaries",
+]
+
+[[ability]]
+id = "rule.longitude.strict_ending"
+upstream = "Longitude and LatLng regex contains a stray optional closing parenthesis"
+status = "diverged"
+core = false
+reason = "Longitude and LatLng reject a stray trailing closing parenthesis."
+tests = [
+  "crates/laravel-rust-validation-core/src/rules/colors_and_geo.rs::longitude_does_not_accept_stray_closing_parenthesis",
 ]

@@ -93,7 +93,7 @@ async fn validate_payout(iban: &str, avatar_uri: &str) -> Result<bool, Validatio
         .message("Upload a PNG or JPEG data URI for :attribute.");
 
     let rules = Rules::new()
-        .field("iban", [Rule::from(iban_rule)])
+        .field("iban", [Rule::required(), Rule::from(iban_rule)])
         .field("avatar", [Rule::from(avatar_rule)]);
 
     let input = Map::from_iter([
@@ -105,7 +105,7 @@ async fn validate_payout(iban: &str, avatar_uri: &str) -> Result<bool, Validatio
 }
 ```
 
-**How it works and pitfalls:** `.locale(...)` returns `Err(ValidationCoreError::UnknownLocale)` when given an unsupported locale code so misconfigurations fail immediately rather than falling back silently. `.message(...)` replaces the template for that rule instance; Laravel expands `:attribute` when formatting errors.
+**How it works and pitfalls:** Always pair `Iban::new()` with `Rule::required()` on mandatory payout fields because Laravel skips non-implicit rules on blank values (including empty or NUL-only strings). `Iban` verifies country length, ASCII check digits, and MOD 97-10; for national BBAN structure and national check digits use [laravel-rust-iban](https://oss.bowerbird.si/iban/). `.locale(...)` returns `Err(ValidationCoreError::UnknownLocale)` when given an unsupported locale code so misconfigurations fail immediately rather than falling back silently. `.message(...)` replaces the template for that rule instance; Laravel expands `:attribute` when formatting errors.
 
 ## Validate identifiers in a framework-free worker or CLI
 
@@ -121,7 +121,7 @@ use laravel_rust_validation_core::{Bic, Iban, Isbn, RuleCheck, Semver, Vin};
 fn check_batch() -> bool {
     let checks: [(&dyn RuleCheck, &str); 5] = [
         (&Bic, "TESTBEBB"),
-        (&Iban, "DE89 3704 0044 0532 0130 00"),
+        (&Iban, "DE36 0000 0000 0000 0000 00"),
         (&Isbn::with_lengths([13]), "978-0-306-40615-7"),
         (&Vin::with_check_digit(true), "11111111111111111"),
         (&Semver, "2.1.0-beta.1+exp.sha.5114f85"),

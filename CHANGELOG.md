@@ -1,11 +1,16 @@
 # Changelog
 
-All notable changes to this package. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the package standards'
-versioning rules: while the version is `0.x`, a minor release may break, a patch never does.
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html) with the `0.x` rule in `STANDARDS.md`
+(minor for breaking changes, patch for compatible features and fixes).
 
 ## [Unreleased]
 
 ### Added
 
-- The package scaffold.
+- Framework-free `laravel-rust-validation-core` crate implementing all 42 `intervention/validation` v4.7.0 rules (`AustrianInsuranceNumber`, `Base64`, `Bic`, `CamelCase`, `Cidr`, `CountryCode`, `CreditCard`, `CurrencyCode`, `DataUri`, `DomainName`, `Ean`, `Grid`, `Gtin`, `HexadecimalColor`, `HslColor`, `HsvColor`, `HtmlClean`, `Iban`, `Imei`, `Isbn`, `Isin` with `Isin::normalize`, `Isrc`, `Issn`, `Jwt`, `KebabCase`, `LanguageCode`, `LanguageTag`, `Latitude`, `LatLng`, `Longitude`, `Lowercase`, `Luhn`, `MimeType`, `PostalCode` covering 103 countries, `Semver`, `Slug`, `SnakeCase`, `TitleCase`, `Ulid`, `Uppercase`, `Username`, and `Vin`).
+- IBAN validation reusing `laravel-rust-iban-core` for the 89 standard country lengths and MOD 97-10 calculation, plus the 22 experimental IBAN country lengths from upstream.
+- All 11 bundled locale message catalogs (`ar`, `bn`, `de`, `en`, `es`, `fa`, `fi`, `fr`, `id`, `nl`, `uk`).
+- `laravel-rust-validation` adapter crate for Laravel for Rust 0.3 with typed `ValidationRule` structs in `rules::*`, collision-safe `Intervention*` aliases for rules overlapping Laravel built-ins (`Base64`, `Ulid`, `Lowercase`, `Uppercase`), sibling-field `PostalCode::reference`, `ValidationServiceProvider`, and `RuleRegistry` / `rule_by_name` supporting bare PHP shortnames and `intervention:<name>` prefixes.
+- Shared PHP conformance oracle (447 synthetic fixtures generated in the pinned PHP 8.5 image), threat model (`design/threat-model.md`), six libFuzzer targets with committed synthetic seeds, and user documentation in `docs/`.
