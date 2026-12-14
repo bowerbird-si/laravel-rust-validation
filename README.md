@@ -115,7 +115,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-validation/blob/mai
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-21 tests · 445 PHP fixtures · 5 fuzz targets (counted by `kit readme`)
+22 tests · 445 PHP fixtures · 5 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

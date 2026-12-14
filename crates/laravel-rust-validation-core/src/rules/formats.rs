@@ -55,10 +55,11 @@ fn domain(value: &str) -> bool {
         uts46::{DnsLength, Hyphens, Uts46},
     };
 
-    if value.is_empty() || value.len() > 4096 {
+    if value.is_empty() || value.len() > 4096 || value.bytes().any(|b| b.is_ascii_control()) {
         return false;
     }
-    let Ok(ascii) = Uts46::new().to_ascii(
+    let uts46 = Uts46::new();
+    let Ok(ascii) = uts46.to_ascii(
         value.as_bytes(),
         AsciiDenyList::EMPTY,
         Hyphens::Check,
@@ -69,10 +70,17 @@ fn domain(value: &str) -> bool {
     let Some((_, tld)) = ascii.rsplit_once('.') else {
         return false;
     };
-    ascii
-        .split('.')
-        .all(|label| label.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-'))
-        && (tld.starts_with("xn--") || tld.len() >= 2 && tld.bytes().all(|b| b.is_ascii_alphabetic()))
+    let labels_ok = ascii.split('.').all(|label| {
+        if !label.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
+            return false;
+        }
+        if label.starts_with("xn--") {
+            let (decoded, res) = uts46.to_unicode(label.as_bytes(), AsciiDenyList::EMPTY, Hyphens::Check);
+            return res.is_ok() && !decoded.chars().any(|ch| ch.is_control());
+        }
+        true
+    });
+    labels_ok && (tld.starts_with("xn--") || tld.len() >= 2 && tld.bytes().all(|b| b.is_ascii_alphabetic()))
 }
 
 fn jwt(value: &str) -> bool {
@@ -263,13 +271,17 @@ mod tests {
 
     #[test]
     fn domain_uts46_examples() {
-        for value in ["we❤️it.gm", "💩.example", "fußball.example"] {
+        for value in ["we❤️it.example", "💩.example", "fußball.example"] {
             assert!(DomainName.is_valid(value), "rejected {value}");
         }
         assert!(!DomainName.is_valid("xn--ao3ao12-39.example"));
         assert!(!DomainName.is_valid("ab--cd.example"));
         assert!(!DomainName.is_valid("a\u{200d}b.example"));
         assert!(!DomainName.is_valid(""));
+        assert!(!DomainName.is_valid("example.com\0"));
+        assert!(!DomainName.is_valid("xn--a\0.example"));
+        assert!(!DomainName.is_valid("xn--a-0ea.example"));
+        assert!(!DomainName.is_valid("xn--.example"));
         assert!(!DomainName.is_valid(&"\u{ad}".repeat(2049)));
     }
 
