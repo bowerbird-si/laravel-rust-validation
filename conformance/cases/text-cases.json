@@ -1,0 +1,590 @@
+{
+  "group": "text-cases",
+  "cases": [
+    {
+      "id": "camelcase-valid-lower-camel",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "fooBar"
+      }
+    },
+    {
+      "id": "camelcase-valid-upper-camel",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "FooBarBaz"
+      }
+    },
+    {
+      "id": "camelcase-valid-single-word",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "foo"
+      }
+    },
+    {
+      "id": "camelcase-valid-unicode",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "überÄrger"
+      }
+    },
+    {
+      "id": "camelcase-invalid-consecutive-upper",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "fooBAR"
+      }
+    },
+    {
+      "id": "camelcase-invalid-snake",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "foo_bar"
+      }
+    },
+    {
+      "id": "camelcase-invalid-digits",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "foo1Bar"
+      }
+    },
+    {
+      "id": "camelcase-invalid-single-upper",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": "A"
+      }
+    },
+    {
+      "id": "camelcase-invalid-empty",
+      "ability": "rule.camelcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "camelcase",
+        "value": ""
+      }
+    },
+    {
+      "id": "kebabcase-valid-multi",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "foo-bar-baz"
+      }
+    },
+    {
+      "id": "kebabcase-valid-single",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "foo"
+      }
+    },
+    {
+      "id": "kebabcase-valid-unicode",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "über-ärger"
+      }
+    },
+    {
+      "id": "kebabcase-invalid-upper",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "foo-Bar"
+      }
+    },
+    {
+      "id": "kebabcase-invalid-leading-hyphen",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "-foo"
+      }
+    },
+    {
+      "id": "kebabcase-invalid-trailing-hyphen",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "foo-"
+      }
+    },
+    {
+      "id": "kebabcase-invalid-double-hyphen",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "foo--bar"
+      }
+    },
+    {
+      "id": "kebabcase-invalid-digits",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": "foo-1"
+      }
+    },
+    {
+      "id": "kebabcase-invalid-empty",
+      "ability": "rule.kebabcase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "kebabcase",
+        "value": ""
+      }
+    },
+    {
+      "id": "lowercase-valid-ascii",
+      "ability": "rule.lowercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "lowercase",
+        "value": "hello world"
+      }
+    },
+    {
+      "id": "lowercase-valid-unicode",
+      "ability": "rule.lowercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "lowercase",
+        "value": "ßêçã"
+      }
+    },
+    {
+      "id": "lowercase-valid-symbols-digits",
+      "ability": "rule.lowercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "lowercase",
+        "value": "123-!?#"
+      }
+    },
+    {
+      "id": "lowercase-valid-empty",
+      "ability": "rule.lowercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "lowercase",
+        "value": ""
+      }
+    },
+    {
+      "id": "lowercase-invalid-ascii-upper",
+      "ability": "rule.lowercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "lowercase",
+        "value": "Hello"
+      }
+    },
+    {
+      "id": "lowercase-invalid-unicode-upper",
+      "ability": "rule.lowercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "lowercase",
+        "value": "Äöü"
+      }
+    },
+    {
+      "id": "slug-valid-basic",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "hello-world-123"
+      }
+    },
+    {
+      "id": "slug-valid-upper",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "Hello-World"
+      }
+    },
+    {
+      "id": "slug-valid-single",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "a"
+      }
+    },
+    {
+      "id": "slug-invalid-leading-hyphen",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "-hello"
+      }
+    },
+    {
+      "id": "slug-invalid-trailing-hyphen",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "hello-"
+      }
+    },
+    {
+      "id": "slug-invalid-double-hyphen",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "hello--world"
+      }
+    },
+    {
+      "id": "slug-invalid-underscore",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "hello_world"
+      }
+    },
+    {
+      "id": "slug-invalid-space",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": "hello world"
+      }
+    },
+    {
+      "id": "slug-invalid-empty",
+      "ability": "rule.slug",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "slug",
+        "value": ""
+      }
+    },
+    {
+      "id": "snakecase-valid-multi",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "foo_bar_baz"
+      }
+    },
+    {
+      "id": "snakecase-valid-single",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "foo"
+      }
+    },
+    {
+      "id": "snakecase-valid-unicode",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "über_ärger"
+      }
+    },
+    {
+      "id": "snakecase-invalid-upper",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "foo_Bar"
+      }
+    },
+    {
+      "id": "snakecase-invalid-leading",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "_foo"
+      }
+    },
+    {
+      "id": "snakecase-invalid-trailing",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "foo_"
+      }
+    },
+    {
+      "id": "snakecase-invalid-double",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "foo__bar"
+      }
+    },
+    {
+      "id": "snakecase-invalid-digits",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": "foo_1"
+      }
+    },
+    {
+      "id": "snakecase-invalid-empty",
+      "ability": "rule.snakecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "snakecase",
+        "value": ""
+      }
+    },
+    {
+      "id": "titlecase-valid-basic",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": "Hello World"
+      }
+    },
+    {
+      "id": "titlecase-valid-digit-word",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": "2026 Annual Report"
+      }
+    },
+    {
+      "id": "titlecase-valid-unicode",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": "Über Ärger"
+      }
+    },
+    {
+      "id": "titlecase-invalid-lower-word",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": "Hello world"
+      }
+    },
+    {
+      "id": "titlecase-invalid-double-space",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": "Hello  World"
+      }
+    },
+    {
+      "id": "titlecase-invalid-leading-space",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": " Hello"
+      }
+    },
+    {
+      "id": "titlecase-invalid-empty",
+      "ability": "rule.titlecase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "titlecase",
+        "value": ""
+      }
+    },
+    {
+      "id": "uppercase-valid-ascii",
+      "ability": "rule.uppercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "uppercase",
+        "value": "HELLO WORLD 123!"
+      }
+    },
+    {
+      "id": "uppercase-valid-unicode",
+      "ability": "rule.uppercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "uppercase",
+        "value": "ÄÖÜÇÃÊ"
+      }
+    },
+    {
+      "id": "uppercase-valid-empty",
+      "ability": "rule.uppercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "uppercase",
+        "value": ""
+      }
+    },
+    {
+      "id": "uppercase-invalid-lower",
+      "ability": "rule.uppercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "uppercase",
+        "value": "Hello"
+      }
+    },
+    {
+      "id": "uppercase-invalid-eszett",
+      "ability": "rule.uppercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "uppercase",
+        "value": "FUßBALL"
+      }
+    },
+    {
+      "id": "uppercase-invalid-unicode-lower",
+      "ability": "rule.uppercase",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "uppercase",
+        "value": "Äö"
+      }
+    },
+    {
+      "id": "username-valid-simple",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "alice"
+      }
+    },
+    {
+      "id": "username-valid-separators",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "Alice_01-test"
+      }
+    },
+    {
+      "id": "username-valid-single-letter",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "a"
+      }
+    },
+    {
+      "id": "username-invalid-starts-digit",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "1alice"
+      }
+    },
+    {
+      "id": "username-invalid-starts-underscore",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "_alice"
+      }
+    },
+    {
+      "id": "username-invalid-ends-hyphen",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "alice-"
+      }
+    },
+    {
+      "id": "username-invalid-double-underscore",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "alice__bob"
+      }
+    },
+    {
+      "id": "username-invalid-mixed-consecutive",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "alice-_bob"
+      }
+    },
+    {
+      "id": "username-invalid-dot",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": "alice.bob"
+      }
+    },
+    {
+      "id": "username-invalid-empty",
+      "ability": "rule.username",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "username",
+        "value": ""
+      }
+    }
+  ]
+}

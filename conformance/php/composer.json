@@ -5,9 +5,14 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "illuminate/container": "^13.0",
+        "illuminate/translation": "^13.0",
         "intervention/validation": "4.7.0"
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {}
     }
 }

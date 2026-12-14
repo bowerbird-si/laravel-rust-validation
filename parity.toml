@@ -5,37 +5,566 @@ schema = 1
 [upstream]
 package = "intervention/validation"
 version = "4.7.0"
-commit = "ee0d1c3de8c30e685c8ff7fae05ca8d537d828ab"     # the full commit SHA of that release
+commit = "ee0d1c3de8c30e685c8ff7fae05ca8d537d828ab"
 license = "MIT"
 url = "https://github.com/Intervention/validation"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d66e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
+"illuminate/container" = "v13.46.0"
+"illuminate/filesystem" = "v13.46.0"
+"illuminate/support" = "v13.46.0"
+"illuminate/translation" = "v13.46.0"
+"illuminate/validation" = "v13.46.0"
 "intervention/validation" = "4.7.0"
 
 [regenerate]
-setup = "install-php-extensions @composer >/dev/null"
+setup = "install-php-extensions intl @composer >/dev/null"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 445
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-14
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Identifier and checksum rules
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of intervention/validation"
+id = "rule.austrianinsurancenumber"
+upstream = "Intervention\\Validation\\Rules\\AustrianInsuranceNumber"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#sv-valid-standard",
+  "conformance/fixtures/identifiers.json#sv-invalid-starts-zero",
+]
+
+[[ability]]
+id = "rule.bic"
+upstream = "Intervention\\Validation\\Rules\\Bic"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#bic-valid-8",
+  "conformance/fixtures/identifiers.json#bic-invalid-too-short",
+]
+
+[[ability]]
+id = "rule.iban"
+upstream = "Intervention\\Validation\\Rules\\Iban"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#iban-valid-de-spec",
+  "conformance/fixtures/identifiers.json#iban-invalid-bad-checksum",
+]
+
+[[ability]]
+id = "rule.luhn"
+upstream = "Intervention\\Validation\\Rules\\Luhn"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#luhn-valid-zero",
+  "conformance/fixtures/identifiers.json#luhn-invalid-checksum",
+]
+
+[[ability]]
+id = "rule.creditcard"
+upstream = "Intervention\\Validation\\Rules\\Creditcard"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#creditcard-valid-16",
+  "conformance/fixtures/identifiers.json#creditcard-invalid-too-short-12",
+]
+
+[[ability]]
+id = "rule.imei"
+upstream = "Intervention\\Validation\\Rules\\Imei"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#imei-valid-zeros",
+  "conformance/fixtures/identifiers.json#imei-invalid-14-digits",
+]
+
+[[ability]]
+id = "rule.isin"
+upstream = "Intervention\\Validation\\Rules\\Isin (including Isin::normalize)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#isin-valid-synthetic-1",
+  "conformance/fixtures/identifiers.json#isin-invalid-checksum",
+  "conformance/fixtures/identifiers.json#isin-normalize-synthetic",
+]
+
+[[ability]]
+id = "rule.ean"
+upstream = "Intervention\\Validation\\Rules\\Ean (default [8, 13] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#ean-valid-8",
+  "conformance/fixtures/identifiers.json#ean-invalid-13-when-only-8",
+]
+
+[[ability]]
+id = "rule.gtin"
+upstream = "Intervention\\Validation\\Rules\\Gtin (default [8, 12, 13, 14] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#gtin-valid-8",
+  "conformance/fixtures/identifiers.json#gtin-invalid-13-when-only-12",
+]
+
+[[ability]]
+id = "rule.isbn"
+upstream = "Intervention\\Validation\\Rules\\Isbn (default [10, 13] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#isbn-valid-10-digits",
+  "conformance/fixtures/identifiers.json#isbn-invalid-13-when-only-10",
+]
+
+[[ability]]
+id = "rule.issn"
+upstream = "Intervention\\Validation\\Rules\\Issn"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#issn-valid-numeric",
+  "conformance/fixtures/identifiers.json#issn-invalid-no-hyphen",
+]
+
+[[ability]]
+id = "rule.isrc"
+upstream = "Intervention\\Validation\\Rules\\Isrc"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#isrc-valid-hyphenated",
+  "conformance/fixtures/identifiers.json#isrc-invalid-digits-country",
+]
+
+[[ability]]
+id = "rule.grid"
+upstream = "Intervention\\Validation\\Rules\\Grid"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#grid-valid-hyphenated",
+  "conformance/fixtures/identifiers.json#grid-invalid-checksum",
+]
+
+[[ability]]
+id = "rule.vin"
+upstream = "Intervention\\Validation\\Rules\\Vin (format-only and North American check digit)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#vin-valid-format-only",
+  "conformance/fixtures/identifiers.json#vin-invalid-check-digit",
+]
+
+[[ability]]
+id = "rule.ulid"
+upstream = "Intervention\\Validation\\Rules\\Ulid"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::identifiers_match_php_fixtures",
+  "conformance/fixtures/identifiers.json#ulid-valid-upper",
+  "conformance/fixtures/identifiers.json#ulid-invalid-overflow-8",
+]
+
+# ---------------------------------------------------------------------------
+# Network, encoding and structured format rules
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "rule.base64"
+upstream = "Intervention\\Validation\\Rules\\Base64"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#base64-valid-simple",
+  "conformance/fixtures/network-and-formats.json#base64-invalid-unpadded",
+]
+
+[[ability]]
+id = "rule.cidr"
+upstream = "Intervention\\Validation\\Rules\\Cidr"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#cidr-valid-ipv4-0",
+  "conformance/fixtures/network-and-formats.json#cidr-invalid-ipv6-64-php-limit",
+]
+
+[[ability]]
+id = "rule.datauri"
+upstream = "Intervention\\Validation\\Rules\\DataUri (unrestricted and allowed media types)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#datauri-valid-minimal",
+  "conformance/fixtures/network-and-formats.json#datauri-invalid-allowed-mime-mismatch",
+]
+
+[[ability]]
+id = "rule.domainname"
+upstream = "Intervention\\Validation\\Rules\\Domainname (IDNA UTS #46)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#domainname-valid-ascii",
+  "conformance/fixtures/network-and-formats.json#domainname-invalid-single-label",
+]
+
+[[ability]]
+id = "rule.htmlclean"
+upstream = "Intervention\\Validation\\Rules\\Htmlclean"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#htmlclean-valid-plain",
+  "conformance/fixtures/network-and-formats.json#htmlclean-invalid-strong",
+]
+
+[[ability]]
+id = "rule.jwt"
+upstream = "Intervention\\Validation\\Rules\\Jwt"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#jwt-valid-basic",
+  "conformance/fixtures/network-and-formats.json#jwt-invalid-two-segments",
+]
+
+[[ability]]
+id = "rule.mimetype"
+upstream = "Intervention\\Validation\\Rules\\MimeType"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#mimetype-valid-text-plain",
+  "conformance/fixtures/network-and-formats.json#mimetype-invalid-unknown-top",
+]
+
+[[ability]]
+id = "rule.semver"
+upstream = "Intervention\\Validation\\Rules\\Semver"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::network_and_formats_match_php_fixtures",
+  "conformance/fixtures/network-and-formats.json#semver-valid-basic",
+  "conformance/fixtures/network-and-formats.json#semver-invalid-leading-v",
+]
+
+# ---------------------------------------------------------------------------
+# Colour and coordinate rules
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "rule.hexadecimalcolor"
+upstream = "Intervention\\Validation\\Rules\\Hexadecimalcolor (default [3, 4, 6, 8] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::colors_and_geo_match_php_fixtures",
+  "conformance/fixtures/colors-and-geo.json#hexcolor-valid-3-hash",
+  "conformance/fixtures/colors-and-geo.json#hexcolor-invalid-3-when-only-6",
+]
+
+[[ability]]
+id = "rule.hslcolor"
+upstream = "Intervention\\Validation\\Rules\\Hslcolor"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::colors_and_geo_match_php_fixtures",
+  "conformance/fixtures/colors-and-geo.json#hslcolor-valid-percent",
+  "conformance/fixtures/colors-and-geo.json#hslcolor-invalid-h-361",
+]
+
+[[ability]]
+id = "rule.hsvcolor"
+upstream = "Intervention\\Validation\\Rules\\Hsvcolor"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::colors_and_geo_match_php_fixtures",
+  "conformance/fixtures/colors-and-geo.json#hsvcolor-valid-hsv",
+  "conformance/fixtures/colors-and-geo.json#hsvcolor-invalid-h-361",
+]
+
+[[ability]]
+id = "rule.latitude"
+upstream = "Intervention\\Validation\\Rules\\Latitude"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::colors_and_geo_match_php_fixtures",
+  "conformance/fixtures/colors-and-geo.json#latitude-valid-zero",
+  "conformance/fixtures/colors-and-geo.json#latitude-invalid-90-gt",
+]
+
+[[ability]]
+id = "rule.longitude"
+upstream = "Intervention\\Validation\\Rules\\Longitude"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::colors_and_geo_match_php_fixtures",
+  "conformance/fixtures/colors-and-geo.json#longitude-valid-zero",
+  "conformance/fixtures/colors-and-geo.json#longitude-invalid-180-gt",
+]
+
+[[ability]]
+id = "rule.latlng"
+upstream = "Intervention\\Validation\\Rules\\LatLng"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::colors_and_geo_match_php_fixtures",
+  "conformance/fixtures/colors-and-geo.json#latlng-valid-spaced",
+  "conformance/fixtures/colors-and-geo.json#latlng-invalid-lat-oob",
+]
+
+# ---------------------------------------------------------------------------
+# Text casing and handle rules
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "rule.camelcase"
+upstream = "Intervention\\Validation\\Rules\\Camelcase"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#camelcase-valid-lower-camel",
+  "conformance/fixtures/text-cases.json#camelcase-invalid-consecutive-upper",
+]
+
+[[ability]]
+id = "rule.kebabcase"
+upstream = "Intervention\\Validation\\Rules\\Kebabcase"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#kebabcase-valid-multi",
+  "conformance/fixtures/text-cases.json#kebabcase-invalid-upper",
+]
+
+[[ability]]
+id = "rule.lowercase"
+upstream = "Intervention\\Validation\\Rules\\Lowercase"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#lowercase-valid-ascii",
+  "conformance/fixtures/text-cases.json#lowercase-invalid-ascii-upper",
+]
+
+[[ability]]
+id = "rule.slug"
+upstream = "Intervention\\Validation\\Rules\\Slug"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#slug-valid-basic",
+  "conformance/fixtures/text-cases.json#slug-invalid-leading-hyphen",
+]
+
+[[ability]]
+id = "rule.snakecase"
+upstream = "Intervention\\Validation\\Rules\\Snakecase"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#snakecase-valid-multi",
+  "conformance/fixtures/text-cases.json#snakecase-invalid-upper",
+]
+
+[[ability]]
+id = "rule.titlecase"
+upstream = "Intervention\\Validation\\Rules\\Titlecase"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#titlecase-valid-basic",
+  "conformance/fixtures/text-cases.json#titlecase-invalid-lower-word",
+]
+
+[[ability]]
+id = "rule.uppercase"
+upstream = "Intervention\\Validation\\Rules\\Uppercase"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#uppercase-valid-ascii",
+  "conformance/fixtures/text-cases.json#uppercase-invalid-lower",
+]
+
+[[ability]]
+id = "rule.username"
+upstream = "Intervention\\Validation\\Rules\\Username"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::text_cases_match_php_fixtures",
+  "conformance/fixtures/text-cases.json#username-valid-simple",
+  "conformance/fixtures/text-cases.json#username-invalid-starts-digit",
+]
+
+# ---------------------------------------------------------------------------
+# Locale, currency and postal code rules
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "rule.countrycode"
+upstream = "Intervention\\Validation\\Rules\\CountryCode (alpha2, alpha3, numeric; strict/non-strict)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#countrycode-valid-alpha2-default",
+  "conformance/fixtures/locale-and-postal.json#countrycode-invalid-alpha2-lower-strict",
+  "conformance/fixtures/locale-and-postal.json#countrycode-error-invalid-format",
+]
+
+[[ability]]
+id = "rule.currencycode"
+upstream = "Intervention\\Validation\\Rules\\CurrencyCode (alpha, numeric; strict/non-strict)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#currencycode-valid-alpha-default",
+  "conformance/fixtures/locale-and-postal.json#currencycode-invalid-alpha-lower-strict",
+  "conformance/fixtures/locale-and-postal.json#currencycode-error-invalid-format",
+]
+
+[[ability]]
+id = "rule.languagecode"
+upstream = "Intervention\\Validation\\Rules\\LanguageCode (strict/non-strict)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#languagecode-valid-strict",
+  "conformance/fixtures/locale-and-postal.json#languagecode-invalid-upper-strict",
+]
+
+[[ability]]
+id = "rule.languagetag"
+upstream = "Intervention\\Validation\\Rules\\LanguageTag (delimiter, script, region, variants, extensions, private use, strict)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#languagetag-valid-default-lang-only",
+  "conformance/fixtures/locale-and-postal.json#languagetag-invalid-default-script-disallowed",
+]
+
+[[ability]]
+id = "rule.postalcode"
+upstream = "Intervention\\Validation\\Rules\\Postalcode (explicit validation against 103 country codes)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::locale_and_postal_match_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#postalcode-valid-de-5",
+  "conformance/fixtures/locale-and-postal.json#postalcode-invalid-empty-countries",
+]
+
+[[ability]]
+id = "rule.postalcode.reference"
+upstream = "Intervention\\Validation\\Rules\\Postalcode::reference() (DataAwareRule sibling field lookup)"
 status = "planned"
 core = true
+
+# ---------------------------------------------------------------------------
+# Service provider, translations and errors
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "provider.register_rules"
+upstream = "ValidationServiceProvider registers all 42 rules by shortname"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.string_rule_registration"
+upstream = "ValidationServiceProvider extends Laravel's string Validator with rule shortnames"
+status = "planned"
+core = false
+
+[[ability]]
+id = "translation.messages"
+upstream = "Default English and 10 localized validation messages (ar, bn, de, en, es, fa, fi, fr, id, nl, uk)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-validation-core/tests/conformance.rs::translations_and_shortnames_match_php_fixtures",
+  "conformance/fixtures/provider-and-translations.json#translations-locales-list",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-ar",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-bn",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-de",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-en",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-es",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-fa",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-fi",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-fr",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-id",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-nl",
+  "conformance/fixtures/provider-and-translations.json#translations-catalog-uk",
+]
+
+[[ability]]
+id = "exception.not_existing_rule"
+upstream = "NotExistingRuleException when requesting an unknown rule shortname"
+status = "planned"
+core = false

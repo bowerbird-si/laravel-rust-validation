@@ -1,0 +1,113 @@
+{
+  "group": "provider-and-translations",
+  "cases": [
+    {
+      "id": "provider-registered-shortnames",
+      "ability": "provider.register_rules",
+      "fn": "provider.shortnames",
+      "in": {}
+    },
+    {
+      "id": "provider-unknown-rule-throws",
+      "ability": "exception.not_existing_rule",
+      "fn": "provider.unknown_rule",
+      "in": {
+        "rule": "nonexistent"
+      }
+    },
+    {
+      "id": "translations-locales-list",
+      "ability": "translation.messages",
+      "fn": "translations.locales",
+      "in": {}
+    },
+    {
+      "id": "translations-catalog-ar",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "ar"
+      }
+    },
+    {
+      "id": "translations-catalog-bn",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "bn"
+      }
+    },
+    {
+      "id": "translations-catalog-de",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "de"
+      }
+    },
+    {
+      "id": "translations-catalog-en",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "en"
+      }
+    },
+    {
+      "id": "translations-catalog-es",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "es"
+      }
+    },
+    {
+      "id": "translations-catalog-fa",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "fa"
+      }
+    },
+    {
+      "id": "translations-catalog-fi",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "fi"
+      }
+    },
+    {
+      "id": "translations-catalog-fr",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "fr"
+      }
+    },
+    {
+      "id": "translations-catalog-id",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "id"
+      }
+    },
+    {
+      "id": "translations-catalog-nl",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "nl"
+      }
+    },
+    {
+      "id": "translations-catalog-uk",
+      "ability": "translation.messages",
+      "fn": "translations.catalog",
+      "in": {
+        "locale": "uk"
+      }
+    }
+  ]
+}

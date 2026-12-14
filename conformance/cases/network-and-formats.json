@@ -1,0 +1,998 @@
+{
+  "group": "network-and-formats",
+  "cases": [
+    {
+      "id": "base64-valid-simple",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "Zm9v"
+      }
+    },
+    {
+      "id": "base64-valid-padded-1",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "SGVsbG8gd29ybGQ="
+      }
+    },
+    {
+      "id": "base64-valid-padded-2",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "SGVsbG8="
+      }
+    },
+    {
+      "id": "base64-valid-empty",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": ""
+      }
+    },
+    {
+      "id": "base64-invalid-unpadded",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "foo"
+      }
+    },
+    {
+      "id": "base64-invalid-bad-padding",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "SGVsbG8gd29ybG="
+      }
+    },
+    {
+      "id": "base64-invalid-whitespace",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "Zm9v\n"
+      }
+    },
+    {
+      "id": "base64-invalid-urlsafe",
+      "ability": "rule.base64",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "base64",
+        "value": "ab-_"
+      }
+    },
+    {
+      "id": "cidr-valid-ipv4-0",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "0.0.0.0/0"
+      }
+    },
+    {
+      "id": "cidr-valid-ipv4-8",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "10.0.0.0/8"
+      }
+    },
+    {
+      "id": "cidr-valid-ipv4-24",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.0/24"
+      }
+    },
+    {
+      "id": "cidr-valid-ipv4-32",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "198.51.100.1/32"
+      }
+    },
+    {
+      "id": "cidr-valid-ipv6-32",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "2001:db8::/32"
+      }
+    },
+    {
+      "id": "cidr-invalid-ipv6-64-php-limit",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "2001:db8::/64"
+      }
+    },
+    {
+      "id": "cidr-invalid-no-prefix",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.1"
+      }
+    },
+    {
+      "id": "cidr-invalid-float-prefix",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.1/3.14"
+      }
+    },
+    {
+      "id": "cidr-invalid-prefix-33",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.1/33"
+      }
+    },
+    {
+      "id": "cidr-invalid-prefix-neg",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.1/-1"
+      }
+    },
+    {
+      "id": "cidr-invalid-leading-zero-prefix",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.1/08"
+      }
+    },
+    {
+      "id": "cidr-invalid-bad-ip",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "999.0.2.1/24"
+      }
+    },
+    {
+      "id": "cidr-invalid-extra-slash",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": "192.0.2.1/24/8"
+      }
+    },
+    {
+      "id": "cidr-invalid-empty",
+      "ability": "rule.cidr",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "cidr",
+        "value": ""
+      }
+    },
+    {
+      "id": "datauri-valid-minimal",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:,"
+      }
+    },
+    {
+      "id": "datauri-valid-plain-text",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:,hello%20world"
+      }
+    },
+    {
+      "id": "datauri-valid-base64-no-mime",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:;base64,Zm9v"
+      }
+    },
+    {
+      "id": "datauri-valid-mime-and-params",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:text/plain;charset=UTF-8;page=21,hello"
+      }
+    },
+    {
+      "id": "datauri-valid-vendor-mime-base64",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:text/vnd-example+xyz;foo=bar;base64,Zm9v"
+      }
+    },
+    {
+      "id": "datauri-valid-png-base64",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:image/png;base64,iVBORw0KGgo="
+      }
+    },
+    {
+      "id": "datauri-valid-allowed-mime-match",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:image/png;base64,iVBORw0KGgo=",
+        "options": {
+          "media_types": [
+            "image/jpeg",
+            "image/png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "datauri-invalid-allowed-mime-mismatch",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:text/plain;base64,Zm9v",
+        "options": {
+          "media_types": [
+            "image/jpeg",
+            "image/png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "datauri-invalid-allowed-mime-missing",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:;base64,Zm9v",
+        "options": {
+          "media_types": [
+            "image/png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "datauri-invalid-allowed-mime-empty-list",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:image/png;base64,iVBORw0KGgo=",
+        "options": {
+          "media_types": []
+        }
+      }
+    },
+    {
+      "id": "datauri-invalid-bad-base64",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:;base64,not-valid!"
+      }
+    },
+    {
+      "id": "datauri-invalid-empty-base64",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:;base64,"
+      }
+    },
+    {
+      "id": "datauri-invalid-bad-mime",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:foo/plain,bar"
+      }
+    },
+    {
+      "id": "datauri-invalid-no-comma",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "data:text/plain"
+      }
+    },
+    {
+      "id": "datauri-invalid-no-scheme",
+      "ability": "rule.datauri",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "datauri",
+        "value": "text/plain,hello"
+      }
+    },
+    {
+      "id": "domainname-valid-ascii",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "example.com"
+      }
+    },
+    {
+      "id": "domainname-valid-subdomain",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "sub.example.test"
+      }
+    },
+    {
+      "id": "domainname-valid-hyphen",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "my-host.example.org"
+      }
+    },
+    {
+      "id": "domainname-valid-unicode-umlaut",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "hüte.example"
+      }
+    },
+    {
+      "id": "domainname-valid-unicode-upper",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "WWW.HÜTE.EXAMPLE"
+      }
+    },
+    {
+      "id": "domainname-valid-eszett",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "fußball.example"
+      }
+    },
+    {
+      "id": "domainname-valid-punycode",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "xn--dmin-moa0i.example"
+      }
+    },
+    {
+      "id": "domainname-valid-unicode-tld",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "nic.vermögensberater"
+      }
+    },
+    {
+      "id": "domainname-valid-emoji",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "💩.example"
+      }
+    },
+    {
+      "id": "domainname-valid-label-63",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+      }
+    },
+    {
+      "id": "domainname-valid-numeric-label",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "0.example"
+      }
+    },
+    {
+      "id": "domainname-invalid-single-label",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "example"
+      }
+    },
+    {
+      "id": "domainname-invalid-1-char-tld",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "example.x"
+      }
+    },
+    {
+      "id": "domainname-invalid-trailing-dot",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "example.com."
+      }
+    },
+    {
+      "id": "domainname-invalid-numeric-tld",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "example.123"
+      }
+    },
+    {
+      "id": "domainname-invalid-underscore",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "_dmarc.example.com"
+      }
+    },
+    {
+      "id": "domainname-invalid-leading-hyphen",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "-host.example.com"
+      }
+    },
+    {
+      "id": "domainname-invalid-trailing-hyphen",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "host-.example.com"
+      }
+    },
+    {
+      "id": "domainname-invalid-label-64",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+      }
+    },
+    {
+      "id": "domainname-invalid-bad-punycode",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "xn--ao3ao12-39.example"
+      }
+    },
+    {
+      "id": "domainname-invalid-ipv4",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "127.0.0.1"
+      }
+    },
+    {
+      "id": "domainname-invalid-empty",
+      "ability": "rule.domainname",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "domainname",
+        "value": "",
+        "expect_error": true
+      }
+    },
+    {
+      "id": "htmlclean-valid-plain",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "Plain text 123."
+      }
+    },
+    {
+      "id": "htmlclean-valid-math",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "1 + 2 = 3 and one < two"
+      }
+    },
+    {
+      "id": "htmlclean-valid-gt",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": ">>>test and two>one"
+      }
+    },
+    {
+      "id": "htmlclean-valid-quotes",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "attr=\"test\""
+      }
+    },
+    {
+      "id": "htmlclean-valid-empty",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": ""
+      }
+    },
+    {
+      "id": "htmlclean-valid-null",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": null
+      }
+    },
+    {
+      "id": "htmlclean-invalid-strong",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "Hello <strong>world</strong>"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-html-tag",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "<html>"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-closing-tag",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "Test</p>"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-empty-tag",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "<>"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-digit-tag",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "<0>"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-unclosed-eof",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "><"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-comment",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "hi <!-- comment --> there"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-php-tag",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "<?php echo 1; ?>"
+      }
+    },
+    {
+      "id": "htmlclean-invalid-self-closing",
+      "ability": "rule.htmlclean",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "htmlclean",
+        "value": "line<br/>break"
+      }
+    },
+    {
+      "id": "jwt-valid-basic",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxMjMifQ.c2ln"
+      }
+    },
+    {
+      "id": "jwt-valid-url-chars",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "a-_1.b-_2.c-_3"
+      }
+    },
+    {
+      "id": "jwt-invalid-two-segments",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "header.payload"
+      }
+    },
+    {
+      "id": "jwt-invalid-empty-sig",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "header.payload."
+      }
+    },
+    {
+      "id": "jwt-invalid-four-segments",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "a.b.c.d"
+      }
+    },
+    {
+      "id": "jwt-invalid-plus-char",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "a+b.c.d"
+      }
+    },
+    {
+      "id": "jwt-invalid-slash-char",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "a/b.c.d"
+      }
+    },
+    {
+      "id": "jwt-invalid-padding",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": "a==.b.c"
+      }
+    },
+    {
+      "id": "jwt-invalid-empty",
+      "ability": "rule.jwt",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "jwt",
+        "value": ""
+      }
+    },
+    {
+      "id": "mimetype-valid-text-plain",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "text/plain"
+      }
+    },
+    {
+      "id": "mimetype-valid-app-json",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "application/json"
+      }
+    },
+    {
+      "id": "mimetype-valid-vnd-plus",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "application/vnd.api+json"
+      }
+    },
+    {
+      "id": "mimetype-valid-uppercase",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "IMAGE/SVG+XML"
+      }
+    },
+    {
+      "id": "mimetype-valid-font",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "font/woff2"
+      }
+    },
+    {
+      "id": "mimetype-valid-model",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "model/gltf+json"
+      }
+    },
+    {
+      "id": "mimetype-valid-example",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "example/test"
+      }
+    },
+    {
+      "id": "mimetype-invalid-unknown-top",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "foo/bar"
+      }
+    },
+    {
+      "id": "mimetype-invalid-no-slash",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "textplain"
+      }
+    },
+    {
+      "id": "mimetype-invalid-empty-sub",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "text/"
+      }
+    },
+    {
+      "id": "mimetype-invalid-params",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "id": "mimetype-invalid-empty",
+      "ability": "rule.mimetype",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "mimetype",
+        "value": ""
+      }
+    },
+    {
+      "id": "semver-valid-basic",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.0.0"
+      }
+    },
+    {
+      "id": "semver-valid-zero",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "0.0.0"
+      }
+    },
+    {
+      "id": "semver-valid-prerelease",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.2.3-alpha.1"
+      }
+    },
+    {
+      "id": "semver-valid-build",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.2.3+build.001"
+      }
+    },
+    {
+      "id": "semver-valid-prerelease-and-build",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.2.3-0.3.7+exp.sha.5114f85"
+      }
+    },
+    {
+      "id": "semver-valid-numeric-alpha-prerelease",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.0.0-0a.1"
+      }
+    },
+    {
+      "id": "semver-invalid-leading-v",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "v1.0.0"
+      }
+    },
+    {
+      "id": "semver-invalid-two-parts",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.0"
+      }
+    },
+    {
+      "id": "semver-invalid-leading-zero-major",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "01.0.0"
+      }
+    },
+    {
+      "id": "semver-invalid-leading-zero-prerelease",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.0.0-01"
+      }
+    },
+    {
+      "id": "semver-invalid-empty-prerelease",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.0.0-"
+      }
+    },
+    {
+      "id": "semver-invalid-empty-build",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": "1.0.0+"
+      }
+    },
+    {
+      "id": "semver-invalid-empty",
+      "ability": "rule.semver",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "semver",
+        "value": ""
+      }
+    }
+  ]
+}

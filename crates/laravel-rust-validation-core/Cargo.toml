@@ -1,0 +1,28 @@
+[package]
+name = "laravel-rust-validation-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+description = "Rust port of intervention/validation: framework-free core with 42 standalone validation rules. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-validation-core"
+readme = "README.md"
+keywords = ["laravel", "validation", "intervention", "iban", "isbn"]
+categories = ["web-programming"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+
+[dependencies]
+thiserror.workspace = true
+laravel-rust-iban-core.workspace = true
+idna.workspace = true
+base64.workspace = true
+unicode-general-category.workspace = true
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

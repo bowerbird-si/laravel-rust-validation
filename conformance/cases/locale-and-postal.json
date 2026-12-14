@@ -1,0 +1,807 @@
+{
+  "group": "locale-and-postal",
+  "cases": [
+    {
+      "id": "countrycode-valid-alpha2-default",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "BE"
+      }
+    },
+    {
+      "id": "countrycode-invalid-alpha2-lower-strict",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "be"
+      }
+    },
+    {
+      "id": "countrycode-valid-alpha2-lower-nonstrict",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "be",
+        "options": {
+          "format": "alpha2",
+          "strict": false
+        }
+      }
+    },
+    {
+      "id": "countrycode-valid-alpha3",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "BEL",
+        "options": {
+          "format": "alpha3"
+        }
+      }
+    },
+    {
+      "id": "countrycode-valid-alpha3-nonstrict",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "bel",
+        "options": {
+          "format": "alpha3",
+          "strict": false
+        }
+      }
+    },
+    {
+      "id": "countrycode-valid-numeric",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "056",
+        "options": {
+          "format": "numeric"
+        }
+      }
+    },
+    {
+      "id": "countrycode-invalid-unknown",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "XX"
+      }
+    },
+    {
+      "id": "countrycode-invalid-alpha3-in-alpha2",
+      "ability": "rule.countrycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "countrycode",
+        "value": "BEL"
+      }
+    },
+    {
+      "id": "countrycode-error-invalid-format",
+      "ability": "rule.countrycode",
+      "fn": "rule.construct_error",
+      "in": {
+        "rule": "countrycode",
+        "options": {
+          "format": "invalid"
+        }
+      }
+    },
+    {
+      "id": "currencycode-valid-alpha-default",
+      "ability": "rule.currencycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "currencycode",
+        "value": "EUR"
+      }
+    },
+    {
+      "id": "currencycode-invalid-alpha-lower-strict",
+      "ability": "rule.currencycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "currencycode",
+        "value": "eur"
+      }
+    },
+    {
+      "id": "currencycode-valid-alpha-lower-nonstrict",
+      "ability": "rule.currencycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "currencycode",
+        "value": "eur",
+        "options": {
+          "format": "alpha",
+          "strict": false
+        }
+      }
+    },
+    {
+      "id": "currencycode-valid-numeric",
+      "ability": "rule.currencycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "currencycode",
+        "value": "978",
+        "options": {
+          "format": "numeric"
+        }
+      }
+    },
+    {
+      "id": "currencycode-invalid-unknown",
+      "ability": "rule.currencycode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "currencycode",
+        "value": "ZZZ"
+      }
+    },
+    {
+      "id": "currencycode-error-invalid-format",
+      "ability": "rule.currencycode",
+      "fn": "rule.construct_error",
+      "in": {
+        "rule": "currencycode",
+        "options": {
+          "format": "iso"
+        }
+      }
+    },
+    {
+      "id": "languagecode-valid-strict",
+      "ability": "rule.languagecode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagecode",
+        "value": "nl"
+      }
+    },
+    {
+      "id": "languagecode-invalid-upper-strict",
+      "ability": "rule.languagecode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagecode",
+        "value": "NL"
+      }
+    },
+    {
+      "id": "languagecode-valid-upper-nonstrict",
+      "ability": "rule.languagecode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagecode",
+        "value": "NL",
+        "options": {
+          "strict": false
+        }
+      }
+    },
+    {
+      "id": "languagecode-invalid-unknown",
+      "ability": "rule.languagecode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagecode",
+        "value": "xx"
+      }
+    },
+    {
+      "id": "languagecode-invalid-empty",
+      "ability": "rule.languagecode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagecode",
+        "value": ""
+      }
+    },
+    {
+      "id": "languagetag-valid-default-lang-only",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "en"
+      }
+    },
+    {
+      "id": "languagetag-valid-default-lang-region",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "nl-BE"
+      }
+    },
+    {
+      "id": "languagetag-invalid-default-script-disallowed",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "en-Latn-US"
+      }
+    },
+    {
+      "id": "languagetag-valid-all-enabled-script-region",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "zh-Hans-CN",
+        "options": {
+          "allow_script": true,
+          "allow_region": true,
+          "allow_variants": true,
+          "allow_extensions": true,
+          "allow_private_use": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-valid-variants",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "sl-rozaj-biske",
+        "options": {
+          "allow_variants": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-valid-variant-4digit",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "de-1996",
+        "options": {
+          "allow_variants": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-valid-extensions",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "en-US-u-ca-gregory",
+        "options": {
+          "allow_extensions": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-valid-private-use",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "fr-CA-x-example",
+        "options": {
+          "allow_private_use": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-valid-underscore-delimiter",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "de_DE",
+        "options": {
+          "delimiter": "_"
+        }
+      }
+    },
+    {
+      "id": "languagetag-invalid-strict-case",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "de-de",
+        "options": {
+          "strict": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-valid-nonstrict-case",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "DE-de",
+        "options": {
+          "strict": false
+        }
+      }
+    },
+    {
+      "id": "languagetag-invalid-region-disallowed",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "de-DE",
+        "options": {
+          "allow_region": false
+        }
+      }
+    },
+    {
+      "id": "languagetag-invalid-unknown-region",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "en-XX"
+      }
+    },
+    {
+      "id": "languagetag-invalid-unknown-lang",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "xx-US"
+      }
+    },
+    {
+      "id": "postalcode-valid-de-5",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "countrycodes": [
+            "DE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-case-insensitive-cc",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "countrycodes": [
+            "de"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-be-4",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1000",
+        "options": {
+          "countrycodes": [
+            "BE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-is-3",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "101",
+        "options": {
+          "countrycodes": [
+            "IS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-cz-3-2",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "110 00",
+        "options": {
+          "countrycodes": [
+            "CZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-il-7",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1234567",
+        "options": {
+          "countrycodes": [
+            "IL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-br-hyphen",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345-678",
+        "options": {
+          "countrycodes": [
+            "BR"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-gg",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "GY1 1AA",
+        "options": {
+          "countrycodes": [
+            "GG"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-bn",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "BB1234",
+        "options": {
+          "countrycodes": [
+            "BN"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-jp",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "100-0001",
+        "options": {
+          "countrycodes": [
+            "JP"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-nl-space",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1234 AB",
+        "options": {
+          "countrycodes": [
+            "NL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-nl-nospace",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1234ab",
+        "options": {
+          "countrycodes": [
+            "NL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-mx-4",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1234",
+        "options": {
+          "countrycodes": [
+            "MX"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-mn-6",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "123456",
+        "options": {
+          "countrycodes": [
+            "MN"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-pl",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "00-001",
+        "options": {
+          "countrycodes": [
+            "PL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-pt-ext",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1000-001",
+        "options": {
+          "countrycodes": [
+            "PT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-in-6",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "110001",
+        "options": {
+          "countrycodes": [
+            "IN"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-ca",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "A1A 1A1",
+        "options": {
+          "countrycodes": [
+            "CA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-az-6",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "100001",
+        "options": {
+          "countrycodes": [
+            "AZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-sz",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "H100",
+        "options": {
+          "countrycodes": [
+            "SZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-tw-5",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "10001",
+        "options": {
+          "countrycodes": [
+            "TW"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-gb",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "SW1A 1AA",
+        "options": {
+          "countrycodes": [
+            "GB"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-ie",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "D02 AF30",
+        "options": {
+          "countrycodes": [
+            "IE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-valid-multi-country",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1000",
+        "options": {
+          "countrycodes": [
+            "DE",
+            "BE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-invalid-empty-countries",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "countrycodes": []
+        }
+      }
+    },
+    {
+      "id": "postalcode-invalid-unknown-country",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "countrycodes": [
+            "ZZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-invalid-wrong-format",
+      "ability": "rule.postalcode",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1234",
+        "options": {
+          "countrycodes": [
+            "DE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postalcode-ref-valid",
+      "ability": "rule.postalcode.reference",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "reference": "country"
+        },
+        "data": {
+          "country": "DE"
+        }
+      }
+    },
+    {
+      "id": "postalcode-ref-invalid-value",
+      "ability": "rule.postalcode.reference",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "1234",
+        "options": {
+          "reference": "country"
+        },
+        "data": {
+          "country": "DE"
+        }
+      }
+    },
+    {
+      "id": "postalcode-ref-missing-field",
+      "ability": "rule.postalcode.reference",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "reference": "country"
+        },
+        "data": {
+          "other": "DE"
+        }
+      }
+    },
+    {
+      "id": "postalcode-ref-unknown-country",
+      "ability": "rule.postalcode.reference",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "postalcode",
+        "value": "12345",
+        "options": {
+          "reference": "country"
+        },
+        "data": {
+          "country": "ZZ"
+        }
+      }
+    }
+  ]
+}

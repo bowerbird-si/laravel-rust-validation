@@ -1,0 +1,474 @@
+{
+  "group": "colors-and-geo",
+  "cases": [
+    {
+      "id": "hexcolor-valid-3-hash",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#abc"
+      }
+    },
+    {
+      "id": "hexcolor-valid-4-nohash",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "abcd"
+      }
+    },
+    {
+      "id": "hexcolor-valid-6-hash",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#a1B2c3"
+      }
+    },
+    {
+      "id": "hexcolor-valid-8-hash",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#001122ff"
+      }
+    },
+    {
+      "id": "hexcolor-valid-only-6",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#112233",
+        "options": {
+          "lengths": [
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": "hexcolor-invalid-3-when-only-6",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#123",
+        "options": {
+          "lengths": [
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": "hexcolor-invalid-length-5",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#12345"
+      }
+    },
+    {
+      "id": "hexcolor-invalid-length-7",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#1234567"
+      }
+    },
+    {
+      "id": "hexcolor-invalid-double-hash",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "##123456"
+      }
+    },
+    {
+      "id": "hexcolor-invalid-non-hex",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": "#12345g"
+      }
+    },
+    {
+      "id": "hexcolor-invalid-empty",
+      "ability": "rule.hexadecimalcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hexadecimalcolor",
+        "value": ""
+      }
+    },
+    {
+      "id": "hslcolor-valid-percent",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(20, 100%, 50%)"
+      }
+    },
+    {
+      "id": "hslcolor-valid-no-percent",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(20, 100, 50)"
+      }
+    },
+    {
+      "id": "hslcolor-valid-compact-upper",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "HSL(0,0,0)"
+      }
+    },
+    {
+      "id": "hslcolor-valid-max",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(360, 100%, 100%)"
+      }
+    },
+    {
+      "id": "hslcolor-valid-decimal",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(180.5, 50.5%, 25.5%)"
+      }
+    },
+    {
+      "id": "hslcolor-invalid-h-361",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(361, 50%, 50%)"
+      }
+    },
+    {
+      "id": "hslcolor-invalid-s-101",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(100, 101%, 50%)"
+      }
+    },
+    {
+      "id": "hslcolor-invalid-l-101",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(100, 50%, 101%)"
+      }
+    },
+    {
+      "id": "hslcolor-invalid-negative",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": "hsl(-1, 0%, 0%)"
+      }
+    },
+    {
+      "id": "hslcolor-invalid-empty",
+      "ability": "rule.hslcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hslcolor",
+        "value": ""
+      }
+    },
+    {
+      "id": "hsvcolor-valid-hsv",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": "hsv(20, 100%, 50%)"
+      }
+    },
+    {
+      "id": "hsvcolor-valid-hsb",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": "hsb(360, 100, 100)"
+      }
+    },
+    {
+      "id": "hsvcolor-valid-compact-upper",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": "HSB(0,0%,0%)"
+      }
+    },
+    {
+      "id": "hsvcolor-invalid-h-361",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": "hsv(361, 0%, 0%)"
+      }
+    },
+    {
+      "id": "hsvcolor-invalid-v-101",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": "hsv(0, 0%, 101%)"
+      }
+    },
+    {
+      "id": "hsvcolor-invalid-hsl-prefix",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": "hsl(0, 0%, 0%)"
+      }
+    },
+    {
+      "id": "hsvcolor-invalid-empty",
+      "ability": "rule.hsvcolor",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "hsvcolor",
+        "value": ""
+      }
+    },
+    {
+      "id": "latitude-valid-zero",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "0"
+      }
+    },
+    {
+      "id": "latitude-valid-90",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "90"
+      }
+    },
+    {
+      "id": "latitude-valid-neg-90-zero",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "-90.000"
+      }
+    },
+    {
+      "id": "latitude-valid-plus-decimal",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "+45.123456"
+      }
+    },
+    {
+      "id": "latitude-invalid-90-gt",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "90.0001"
+      }
+    },
+    {
+      "id": "latitude-invalid-neg-91",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "-91"
+      }
+    },
+    {
+      "id": "latitude-invalid-alpha",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": "abc"
+      }
+    },
+    {
+      "id": "latitude-invalid-empty",
+      "ability": "rule.latitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latitude",
+        "value": ""
+      }
+    },
+    {
+      "id": "longitude-valid-zero",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": "0"
+      }
+    },
+    {
+      "id": "longitude-valid-180",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": "180"
+      }
+    },
+    {
+      "id": "longitude-valid-neg-180-zero",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": "-180.00"
+      }
+    },
+    {
+      "id": "longitude-valid-plus-decimal",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": "+123.456789"
+      }
+    },
+    {
+      "id": "longitude-invalid-180-gt",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": "180.0001"
+      }
+    },
+    {
+      "id": "longitude-invalid-neg-181",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": "-181"
+      }
+    },
+    {
+      "id": "longitude-invalid-empty",
+      "ability": "rule.longitude",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "longitude",
+        "value": ""
+      }
+    },
+    {
+      "id": "latlng-valid-spaced",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "50.8503, 4.3517"
+      }
+    },
+    {
+      "id": "latlng-valid-compact",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "-90,+180"
+      }
+    },
+    {
+      "id": "latlng-valid-zeros",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "0, 0"
+      }
+    },
+    {
+      "id": "latlng-invalid-lat-oob",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "91, 0"
+      }
+    },
+    {
+      "id": "latlng-invalid-lng-oob",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "0, 180.1"
+      }
+    },
+    {
+      "id": "latlng-invalid-two-spaces",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "0,  0"
+      }
+    },
+    {
+      "id": "latlng-invalid-no-comma",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": "0 0"
+      }
+    },
+    {
+      "id": "latlng-invalid-empty",
+      "ability": "rule.latlng",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "latlng",
+        "value": ""
+      }
+    }
+  ]
+}

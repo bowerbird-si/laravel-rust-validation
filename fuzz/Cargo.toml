@@ -1,0 +1,47 @@
+[package]
+name = "laravel-rust-validation-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+laravel-rust-validation-core = { path = "../crates/laravel-rust-validation-core" }
+
+[[bin]]
+name = "parse_htmlclean"
+path = "fuzz_targets/parse_htmlclean.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_datauri"
+path = "fuzz_targets/parse_datauri.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_domainname"
+path = "fuzz_targets/parse_domainname.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_languagetag"
+path = "fuzz_targets/parse_languagetag.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_iban"
+path = "fuzz_targets/parse_iban.rs"
+test = false
+doc = false
+bench = false
