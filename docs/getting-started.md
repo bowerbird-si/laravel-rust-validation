@@ -14,7 +14,7 @@ Add the Laravel adapter to your application:
 ```toml
 [dependencies]
 laravel-rust = "0.3"
-laravel-rust-validation = { git = "https://github.com/bowerbird-si/laravel-rust-validation" }
+laravel-rust-validation = "0.1"
 serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
@@ -23,7 +23,7 @@ If you only need framework-free validation without Laravel for Rust, add the cor
 
 ```toml
 [dependencies]
-laravel-rust-validation-core = { git = "https://github.com/bowerbird-si/laravel-rust-validation" }
+laravel-rust-validation-core = "0.1"
 ```
 
 ## Validate a Laravel input struct

@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - Framework-free `laravel-rust-validation-core` crate implementing all 42 `intervention/validation` v4.7.0 rules (`AustrianInsuranceNumber`, `Base64`, `Bic`, `CamelCase`, `Cidr`, `CountryCode`, `CreditCard`, `CurrencyCode`, `DataUri`, `DomainName`, `Ean`, `Grid`, `Gtin`, `HexadecimalColor`, `HslColor`, `HsvColor`, `HtmlClean`, `Iban`, `Imei`, `Isbn`, `Isin` with `Isin::normalize`, `Isrc`, `Issn`, `Jwt`, `KebabCase`, `LanguageCode`, `LanguageTag`, `Latitude`, `LatLng`, `Longitude`, `Lowercase`, `Luhn`, `MimeType`, `PostalCode` covering 103 countries, `Semver`, `Slug`, `SnakeCase`, `TitleCase`, `Ulid`, `Uppercase`, `Username`, and `Vin`).

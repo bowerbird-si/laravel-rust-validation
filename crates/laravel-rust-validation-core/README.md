@@ -8,7 +8,7 @@ Provides all 42 standalone `RuleCheck` validators (BIC, IBAN via `laravel-rust-i
 
 ```toml
 [dependencies]
-laravel-rust-validation-core = { git = "https://github.com/bowerbird-si/laravel-rust-validation" }
+laravel-rust-validation-core = "0.1"
 ```
 
 ```rust
