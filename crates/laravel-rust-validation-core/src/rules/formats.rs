@@ -39,7 +39,6 @@ fn cidr(value: &str) -> bool {
     let Some((ip, mask)) = value.split_once('/') else {
         return false;
     };
-    let mask = mask.trim_matches([' ', '\t', '\n', '\r', '\x0b']);
     unsigned_integer(mask) && mask.parse::<u8>().is_ok_and(|n| n <= 32) && ip.parse::<IpAddr>().is_ok()
 }
 
@@ -317,7 +316,9 @@ mod tests {
 
     #[test]
     fn cidr_rejects_noncanonical_mask_syntax() {
-        for mask in ["08", "+8", "-0", "8.0", "8/8", "33", "\u{0}8"] {
+        for mask in [
+            "08", "+8", "-0", "8.0", "8/8", "33", "\u{0}8", "24\n", "24\r", " 24",
+        ] {
             assert!(!Cidr.is_valid(&format!("192.0.2.0/{mask}")), "accepted {mask}");
         }
     }

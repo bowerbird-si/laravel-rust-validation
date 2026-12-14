@@ -365,85 +365,154 @@ impl LanguageTag {
         matches.then_some(tail)
     }
 
-    fn take_subtag<'a>(
-        &self,
-        rest: &'a str,
-        min: usize,
-        max: usize,
-        predicate: impl Fn(&str) -> bool,
-    ) -> Option<(&'a str, &'a str)> {
-        let after_delim = self.strip_delim(rest)?;
-        for len in min..=max {
-            let Some((part, tail)) = after_delim.split_at_checked(len) else {
-                break;
-            };
-            if (tail.is_empty() || self.strip_delim(tail).is_some()) && predicate(part) {
-                return Some((part, tail));
-            }
+    // Memoized stage machine over (stage, byte_offset) matching PHP's sequential regex
+    // grammar with literal delimiters in O(n) time without exponential backtracking.
+    fn match_from(&self, value: &str, stage: usize, pos: usize, failed: &mut [bool]) -> bool {
+        const STAGES: usize = 7;
+        let idx = pos * STAGES + stage;
+        if failed[idx] {
+            return false;
         }
-        None
+        let rest = &value[pos..];
+        let matched = match stage {
+            0 => {
+                let with_script = self.allow_script
+                    && self.strip_delim(rest).is_some_and(|after| {
+                        after.split_at_checked(4).is_some_and(|(part, tail)| {
+                            self.script(part) && self.match_from(value, 1, value.len() - tail.len(), failed)
+                        })
+                    });
+                with_script || self.match_from(value, 1, pos, failed)
+            }
+            1 => {
+                let with_region = self.allow_region
+                    && self.strip_delim(rest).is_some_and(|after| {
+                        after.split_at_checked(2).is_some_and(|(part, tail)| {
+                            part.bytes().all(|b| b.is_ascii_alphabetic())
+                                && CountryCode::default().strict(self.strict).is_valid(part)
+                                && self.match_from(value, 2, value.len() - tail.len(), failed)
+                        })
+                    });
+                with_region || self.match_from(value, 2, pos, failed)
+            }
+            2 => {
+                let mut ok = false;
+                if self.allow_variants
+                    && let Some(after) = self.strip_delim(rest)
+                {
+                    for len in 4..=8 {
+                        let Some((part, tail)) = after.split_at_checked(len) else {
+                            break;
+                        };
+                        let valid_variant = (len == 4 && part.as_bytes()[0].is_ascii_digit()
+                            || (5..=8).contains(&len))
+                            && part.bytes().all(|b| b.is_ascii_alphanumeric());
+                        if valid_variant && self.match_from(value, 2, value.len() - tail.len(), failed) {
+                            ok = true;
+                            break;
+                        }
+                    }
+                }
+                ok || self.match_from(value, 3, pos, failed)
+            }
+            3 => {
+                let mut ok = false;
+                if self.allow_extensions
+                    && let Some(after) = self.strip_delim(rest)
+                    && let Some((singleton, after_singleton)) = after.split_at_checked(1)
+                    && singleton.as_bytes()[0].is_ascii_alphanumeric()
+                    && !singleton.eq_ignore_ascii_case("x")
+                    && let Some(after_second_delim) = self.strip_delim(after_singleton)
+                {
+                    for len in 2..=8 {
+                        let Some((part, tail)) = after_second_delim.split_at_checked(len) else {
+                            break;
+                        };
+                        if alnum_part(part, 2) && self.match_from(value, 4, value.len() - tail.len(), failed)
+                        {
+                            ok = true;
+                            break;
+                        }
+                    }
+                }
+                ok || self.match_from(value, 5, pos, failed)
+            }
+            4 => {
+                let mut ok = false;
+                if let Some(after) = self.strip_delim(rest) {
+                    for len in 2..=8 {
+                        let Some((part, tail)) = after.split_at_checked(len) else {
+                            break;
+                        };
+                        if alnum_part(part, 2) && self.match_from(value, 4, value.len() - tail.len(), failed)
+                        {
+                            ok = true;
+                            break;
+                        }
+                    }
+                }
+                ok || self.match_from(value, 5, pos, failed)
+            }
+            5 => {
+                let mut ok = false;
+                if self.allow_private_use
+                    && let Some(after) = self.strip_delim(rest)
+                    && let Some((marker, after_marker)) = after.split_at_checked(1)
+                    && self.private_marker(marker)
+                    && let Some(after_second_delim) = self.strip_delim(after_marker)
+                {
+                    for len in 1..=8 {
+                        let Some((part, tail)) = after_second_delim.split_at_checked(len) else {
+                            break;
+                        };
+                        if alnum_part(part, 1) && self.match_from(value, 6, value.len() - tail.len(), failed)
+                        {
+                            ok = true;
+                            break;
+                        }
+                    }
+                }
+                ok || rest.is_empty()
+            }
+            6 => {
+                if rest.is_empty() {
+                    return true;
+                }
+                if let Some(after) = self.strip_delim(rest) {
+                    for len in 1..=8 {
+                        let Some((part, tail)) = after.split_at_checked(len) else {
+                            break;
+                        };
+                        if alnum_part(part, 1) && self.match_from(value, 6, value.len() - tail.len(), failed)
+                        {
+                            return true;
+                        }
+                    }
+                }
+                false
+            }
+            _ => false,
+        };
+        if !matched {
+            failed[idx] = true;
+        }
+        matched
     }
 }
 
 impl RuleCheck for LanguageTag {
     fn is_valid(&self, value: &str) -> bool {
-        if self.delimiter.is_empty() {
+        if self.delimiter.is_empty() || value.len() > 4096 {
             return false;
         }
-        let Some((lang, mut rest)) = value.split_at_checked(2) else {
+        let Some((lang, _)) = value.split_at_checked(2) else {
             return false;
         };
         if !LanguageCode::new().strict(self.strict).is_valid(lang) {
             return false;
         }
-        if self.allow_script
-            && let Some((_, next)) = self.take_subtag(rest, 4, 4, |part| self.script(part))
-        {
-            rest = next;
-        }
-        if self.allow_region
-            && let Some((region, next)) =
-                self.take_subtag(rest, 2, 2, |part| part.bytes().all(|b| b.is_ascii_alphabetic()))
-        {
-            if !CountryCode::default().strict(self.strict).is_valid(region) {
-                return false;
-            }
-            rest = next;
-        }
-        if self.allow_variants {
-            while let Some((_, next)) = self.take_subtag(rest, 4, 8, |part| {
-                (part.len() == 4 && part.as_bytes()[0].is_ascii_digit() || (5..=8).contains(&part.len()))
-                    && part.bytes().all(|b| b.is_ascii_alphanumeric())
-            }) {
-                rest = next;
-            }
-        }
-        if self.allow_extensions
-            && let Some((_, after_singleton)) = self.take_subtag(rest, 1, 1, |part| {
-                part.as_bytes()[0].is_ascii_alphanumeric() && !part.eq_ignore_ascii_case("x")
-            })
-        {
-            let Some((_, mut ext_rest)) = self.take_subtag(after_singleton, 2, 8, |part| alnum_part(part, 2))
-            else {
-                return false;
-            };
-            while let Some((_, next)) = self.take_subtag(ext_rest, 2, 8, |part| alnum_part(part, 2)) {
-                ext_rest = next;
-            }
-            rest = ext_rest;
-        }
-        if self.allow_private_use
-            && let Some((_, after_x)) = self.take_subtag(rest, 1, 1, |part| self.private_marker(part))
-        {
-            let Some((_, mut priv_rest)) = self.take_subtag(after_x, 1, 8, |part| alnum_part(part, 1)) else {
-                return false;
-            };
-            while let Some((_, next)) = self.take_subtag(priv_rest, 1, 8, |part| alnum_part(part, 1)) {
-                priv_rest = next;
-            }
-            return priv_rest.is_empty();
-        }
-        rest.is_empty()
+        let mut failed = vec![false; 7 * (value.len() + 1)];
+        self.match_from(value, 0, 2, &mut failed)
     }
 
     fn shortname(&self) -> &'static str {
@@ -465,6 +534,9 @@ mod tests {
         assert!(rule.is_valid("eneGB"));
         assert!(rule.is_valid("en"));
         assert!(!rule.is_valid("en-GB"));
+        let variants = LanguageTag::new().delimiter("e").allow_variants(true);
+        assert!(variants.is_valid("eneappleex"));
+        assert!(variants.is_valid("eneabcdeez"));
         assert!(!LanguageTag::new().is_valid("en-GB\n"));
         assert!(LanguageTag::new().delimiter(".").is_valid("en.GB"));
         assert!(!LanguageTag::new().delimiter(".").is_valid("en-GB"));

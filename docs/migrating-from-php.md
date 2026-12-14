@@ -127,5 +127,5 @@ let ulid = registry.rule("intervention:ulid", &[])?;
 ## Migration traps
 
 - **Built-in rule shadowing:** Writing `#[validate(base64)]`, `#[validate(ulid)]`, `#[validate(lowercase)]`, or `#[validate(uppercase)]` runs Laravel for Rust's built-in rules, not `intervention/validation`'s. Use `rules::Ulid::new()` or `InterventionUlid::new()` when you need PHP `intervention/validation` parity.
-- **Explicit `null` and blank fields:** Add `required` on mandatory fields in Laravel for Rust because adapter rules skip missing, `null`, and blank values by default (unlike PHP rules without `nullable`).
+- **Explicit `null` values:** Add `required` on mandatory fields in Laravel for Rust because adapter rules skip explicit `null` by default (whereas PHP rules reject explicit `null` unless `nullable` is also present). Both PHP and Rust skip missing and blank values for non-implicit rules.
 - **Need deeper IBAN or card checks?** This port matches `intervention/validation` v4.7.0's validation rules. For full IBAN parsing, formatting, and national check digits see [laravel-rust-iban](https://oss.bowerbird.si/iban/); for card brand detection, expiry dates, and CVC checks see [laravel-rust-credit-card](https://oss.bowerbird.si/credit-card/).

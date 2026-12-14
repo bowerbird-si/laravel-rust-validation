@@ -354,8 +354,8 @@ async fn registry_parameters_work_with_runtime_rules() {
         (
             "vin",
             &["true"],
-            json!("1M8GDM9AXKP042788"),
-            json!("1M8GDM9A0KP042788"),
+            json!("11111111111111111"),
+            json!("11111111011111111"),
         ),
     ];
     for (name, parameters, valid, invalid) in cases {

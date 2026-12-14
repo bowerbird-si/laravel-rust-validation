@@ -84,8 +84,10 @@ fuzz_target!(|data: &[u8]| {
         let stripped: String = input.chars().filter(|&c| c != ' ').collect();
         assert!(stripped.as_bytes()[2..4].iter().all(u8::is_ascii_digit));
     }
-    if datauri_ok && input.contains(";base64,") {
-        let (_, payload) = input.split_once(',').unwrap_or(("", ""));
+    if datauri_ok
+        && let Some((header, payload)) = input.split_once(',')
+        && header.ends_with(";base64")
+    {
         assert!(!payload.contains('\n') && !payload.contains('\r'));
     }
     if html_ok {
