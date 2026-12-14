@@ -1,6 +1,6 @@
 # laravel-rust-validation
 
-Rust port of [`intervention/validation`](https://github.com/Intervention/validation): TODO: one sentence on what laravel-rust-validation does.
+Rust port of [`intervention/validation`](https://github.com/Intervention/validation): 42 validation rules for Laravel for Rust, with a framework-free core.
 
 | If you want to… | Read |
 | --- | --- |

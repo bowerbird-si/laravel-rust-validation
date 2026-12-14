@@ -32,7 +32,7 @@ count = 445
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-14
 
 # ---------------------------------------------------------------------------
@@ -523,8 +523,15 @@ tests = [
 [[ability]]
 id = "rule.postalcode.reference"
 upstream = "Intervention\\Validation\\Rules\\Postalcode::reference() (DataAwareRule sibling field lookup)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-validation/tests/adapter.rs::postal_code_reference_matches_php_fixtures",
+  "conformance/fixtures/locale-and-postal.json#postalcode-ref-valid",
+  "conformance/fixtures/locale-and-postal.json#postalcode-ref-invalid-value",
+  "conformance/fixtures/locale-and-postal.json#postalcode-ref-missing-field",
+  "conformance/fixtures/locale-and-postal.json#postalcode-ref-unknown-country",
+]
 
 # ---------------------------------------------------------------------------
 # Service provider, translations and errors
@@ -533,14 +540,23 @@ core = true
 [[ability]]
 id = "provider.register_rules"
 upstream = "ValidationServiceProvider registers all 42 rules by shortname"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-validation/tests/adapter.rs::service_provider_registers_all_shortnames",
+  "conformance/fixtures/provider-and-translations.json#provider-registered-shortnames",
+]
 
 [[ability]]
 id = "provider.string_rule_registration"
 upstream = "ValidationServiceProvider extends Laravel's string Validator with rule shortnames"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Laravel for Rust uses typed ValidationRule values. RuleRegistry resolves PHP shortnames and intervention:<name> aliases into those values for runtime validation."
+tests = [
+  "crates/laravel-rust-validation/tests/adapter.rs::namespaced_lookup_and_message_overrides",
+  "conformance/fixtures/provider-and-translations.json#provider-registered-shortnames",
+]
 
 [[ability]]
 id = "translation.messages"
@@ -549,6 +565,7 @@ status = "covered"
 core = true
 tests = [
   "crates/laravel-rust-validation-core/tests/conformance.rs::translations_and_shortnames_match_php_fixtures",
+  "crates/laravel-rust-validation/tests/adapter.rs::service_provider_uses_all_php_translation_catalogs",
   "conformance/fixtures/provider-and-translations.json#translations-locales-list",
   "conformance/fixtures/provider-and-translations.json#translations-catalog-ar",
   "conformance/fixtures/provider-and-translations.json#translations-catalog-bn",
@@ -566,5 +583,9 @@ tests = [
 [[ability]]
 id = "exception.not_existing_rule"
 upstream = "NotExistingRuleException when requesting an unknown rule shortname"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-validation/tests/adapter.rs::unknown_rule_matches_php_exception",
+  "conformance/fixtures/provider-and-translations.json#provider-unknown-rule-throws",
+]

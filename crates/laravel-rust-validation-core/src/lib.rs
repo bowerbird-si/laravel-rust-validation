@@ -102,3 +102,19 @@ pub enum ValidationCoreError {
     #[error("Unknown locale: {0}")]
     UnknownLocale(String),
 }
+
+impl ValidationCoreError {
+    /// Report an invalid rule constructor argument, analogous to PHP's `InvalidArgumentException`.
+    ///
+    /// ```
+    /// use laravel_rust_validation_core::ValidationCoreError;
+    /// let error = ValidationCoreError::invalid_format("ean", "long");
+    /// assert!(matches!(error, ValidationCoreError::InvalidFormat { rule: "ean", .. }));
+    /// ```
+    pub fn invalid_format(rule: &'static str, format: impl Into<String>) -> Self {
+        Self::InvalidFormat {
+            rule,
+            format: format.into(),
+        }
+    }
+}
