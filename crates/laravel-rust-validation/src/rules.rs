@@ -33,9 +33,12 @@ fn text(value: &InputValue) -> Option<&str> {
 }
 
 fn integer_text(value: &InputValue) -> Option<&str> {
-    match value {
-        InputValue::Number(number) if number.as_i64().is_some() => Some(number.as_str()),
-        _ => text(value),
+    if let Some(number) = value.as_number()
+        && number.as_i64().is_some()
+    {
+        Some(number.as_str())
+    } else {
+        text(value)
     }
 }
 
