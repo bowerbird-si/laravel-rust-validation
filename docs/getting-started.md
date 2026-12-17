@@ -1,6 +1,6 @@
 # Getting started
 
-Install `laravel-rust-validation` for Laravel for Rust 0.3 or `laravel-rust-validation-core` for framework-free Rust code, register the provider, and attach typed rules to request structs.
+Install `laravel-rust-validation` for Laravel for Rust 0.4 or `laravel-rust-validation-core` for framework-free Rust code, register the provider, and attach typed rules to request structs.
 
 ## Prerequisites
 
@@ -13,8 +13,8 @@ Add the Laravel adapter to your application:
 
 ```toml
 [dependencies]
-laravel-rust = "0.3"
-laravel-rust-validation = "0.1"
+laravel-rust = "0.4"
+laravel-rust-validation = "0.2"
 serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
@@ -23,7 +23,7 @@ If you only need framework-free validation without Laravel for Rust, add the cor
 
 ```toml
 [dependencies]
-laravel-rust-validation-core = "0.1"
+laravel-rust-validation-core = "0.2"
 ```
 
 ## Validate a Laravel input struct

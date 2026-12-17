@@ -15,8 +15,8 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-validation = "0.1"
+laravel-rust = { version = "0.4", default-features = false }
+laravel-rust-validation = "0.2"
 serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
@@ -125,7 +125,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-validation/blob/mai
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-validation` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-validation` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-validation-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

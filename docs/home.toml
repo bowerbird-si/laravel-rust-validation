@@ -1,5 +1,5 @@
 tagline = "Rust port of intervention/validation: 42 standalone validation rules for Laravel for Rust."
-lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.3 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 447 PHP-generated fixtures."
+lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.4 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 447 PHP-generated fixtures."
 install = "cargo add laravel-rust-validation@0.1"
 
 [[feature]]
