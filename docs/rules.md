@@ -4,7 +4,7 @@ Every rule from `intervention/validation` v4.7.0 is available as a framework-fre
 
 ## Avoiding clashes with Laravel built-ins
 
-Laravel for Rust `0.3` ships built-in `#[validate(...)]` rules named `base64`, `ulid`, `lowercase`, `uppercase`, and `hex_color`. Writing bare `#[validate(ulid)]` invokes Laravel's built-in rule.
+Laravel for Rust `0.5` ships built-in `#[validate(...)]` rules named `base64`, `ulid`, `lowercase`, `uppercase`, and `hex_color`. Writing bare `#[validate(ulid)]` invokes Laravel's built-in rule.
 
 To invoke the `intervention/validation` implementation instead:
 

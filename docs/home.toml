@@ -1,13 +1,13 @@
 tagline = "Rust port of intervention/validation: 42 standalone validation rules for Laravel for Rust."
-lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.4 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 447 PHP-generated fixtures."
-install = "cargo add laravel-rust-validation@0.1"
+lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.5 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 447 PHP-generated fixtures."
+install = "cargo add laravel-rust-validation@0.3"
 
 [[feature]]
 title = "42 standalone rules"
 text = "BIC, IBAN, credit card, Luhn, IMEI, ISIN, ISBN, EAN/GTIN, ISSN, ISRC, GRid, VIN, ULID, Base64, CIDR, data URI, IDNA domains, HTML clean, JWT, MIME type, semver, hex/HSL/HSV colours, coordinates, casing, locale codes and 103-country postal codes."
 
 [[feature]]
-title = "Collision-safe Laravel 0.3 integration"
+title = "Collision-safe Laravel 0.5 integration"
 text = "Attach typed rules in #[validate(...)] without clashing with built-in base64, ulid, lowercase or uppercase rules, or resolve rules dynamically through RuleRegistry using PHP shortnames or intervention: prefixes."
 
 [[feature]]

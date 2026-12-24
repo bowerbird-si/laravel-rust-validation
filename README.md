@@ -1,7 +1,7 @@
 # laravel-rust-validation
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-validation/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-validation/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-validation?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-validation) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-validation?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-validation) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20447%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-validation/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-validation/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-validation?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-validation) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-validation?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-validation) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20447%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`intervention/validation`](https://github.com/Intervention/validation): 42 validation rules for Laravel for Rust, including BIC, IBAN, ISBN, EAN/GTIN, colours, semver, ULID, postal codes and more.
@@ -9,14 +9,14 @@ Rust port of [`intervention/validation`](https://github.com/Intervention/validat
 It aims to produce the same output as the PHP package on Laravel for Rust, and is tested against fixtures
 that PHP itself generates.
 
-**Status:** in development, not released yet.
+**Status:** alpha.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.4", default-features = false }
-laravel-rust-validation = "0.2"
+laravel-rust = { version = "0.5", default-features = false }
+laravel-rust-validation = "0.3"
 serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
@@ -125,7 +125,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-validation/blob/mai
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-validation` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-validation` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-validation-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
