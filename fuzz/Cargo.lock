@@ -176,13 +176,13 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-iban-core"
-version = "0.4.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "348f50a0261c19abaa9aacacd52c701d1aea8527bd11ace3023ab1de2f566b69"
+checksum = "f2719376ca7561b058284a7e978ca0309a79ba68008ab4074c6c3e73a5f5d478"
 
 [[package]]
 name = "laravel-rust-validation-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "base64",
  "idna",

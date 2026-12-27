@@ -7,6 +7,35 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
+Requires `laravel-rust` 0.7 (was 0.5). `laravel-rust-validation-core` uses `laravel-rust-iban-core` 0.5 (was 0.4).
+
+### Changed
+
+- **Breaking:** requires `laravel-rust` 0.7 (was 0.5).
+- **Breaking:** `laravel-rust-validation-core` uses `laravel-rust-iban-core` 0.5 (was 0.4). The source of that crate is the same in both releases.
+
+### Migration from 0.3
+Update your dependencies in `Cargo.toml`.
+Before:
+
+```toml
+[dependencies]
+laravel-rust = { version = "0.5", default-features = false }
+laravel-rust-validation = "0.3"
+```
+
+After:
+
+```toml
+[dependencies]
+laravel-rust = { version = "0.7", default-features = false }
+laravel-rust-validation = "0.4"
+```
+
+If you use only `laravel-rust-validation-core`, update it to `"0.4"`.
+
 ## [0.3.0] - 2026-12-24
 
 Requires `laravel-rust` 0.5 (was 0.4). `laravel-rust-validation-core` uses `laravel-rust-iban-core` 0.4 (was 0.2).
