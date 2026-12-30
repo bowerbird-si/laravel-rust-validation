@@ -1,5 +1,5 @@
 tagline = "Rust port of intervention/validation: 42 standalone validation rules for Laravel for Rust."
-lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.7 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 447 PHP-generated fixtures."
+lead = "Port of intervention/validation v4.7.0 with 42 typed Laravel for Rust 0.7 validation rules, 11 localized message catalogs, sibling-field postal code validation, and a framework-free core crate that reuses laravel-rust-iban-core. Verified against 449 PHP-generated fixtures."
 install = "cargo add laravel-rust-validation@0.4"
 
 [[feature]]
@@ -23,7 +23,7 @@ title = "Framework-free core crate"
 text = "Use laravel-rust-validation-core directly in any Rust library, worker or CLI with linear-time matchers, no unsafe code, and shared IBAN logic from laravel-rust-iban-core."
 
 [[feature]]
-title = "Verified against 447 PHP fixtures"
+title = "Verified against 449 PHP fixtures"
 text = "Full parity with intervention/validation v4.7.0 (50 covered abilities, 10 documented differences), backed by six libFuzzer targets and synthetic corpus seeds."
 
 [[example]]

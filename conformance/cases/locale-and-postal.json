@@ -265,6 +265,32 @@
       }
     },
     {
+      "id": "languagetag-letter-delimiter-eneappleex",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "eneappleex",
+        "options": {
+          "delimiter": "e",
+          "allow_variants": true
+        }
+      }
+    },
+    {
+      "id": "languagetag-letter-delimiter-eneabcdeez",
+      "ability": "rule.languagetag",
+      "fn": "rule.is_valid",
+      "in": {
+        "rule": "languagetag",
+        "value": "eneabcdeez",
+        "options": {
+          "delimiter": "e",
+          "allow_variants": true
+        }
+      }
+    },
+    {
       "id": "languagetag-valid-variant-4digit",
       "ability": "rule.languagetag",
       "fn": "rule.is_valid",

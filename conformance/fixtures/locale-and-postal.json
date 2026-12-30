@@ -386,6 +386,38 @@
             "ability": "rule.languagetag"
         },
         {
+            "id": "languagetag-letter-delimiter-eneappleex",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "eneappleex",
+                "options": {
+                    "delimiter": "e",
+                    "allow_variants": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-letter-delimiter-eneabcdeez",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "eneabcdeez",
+                "options": {
+                    "delimiter": "e",
+                    "allow_variants": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
             "id": "languagetag-valid-variant-4digit",
             "fn": "rule.is_valid",
             "in": {
